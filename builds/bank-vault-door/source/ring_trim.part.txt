@@ -1,0 +1,19 @@
+partdown 2
+part "Brass trim ring" {
+  material "360 brass"
+  color "#c9a14a"
+  made by turn then drill
+  param outer: length = 1828 "Outer diameter"
+  param inner: length = 1744 "Inner diameter"
+  param thick: length = 14 "Thickness"
+  param holes: count = 36 "Screws"
+  // Turned ring that holds the glass
+  sketch plan on xy { ring = circle(d: outer) - circle(d: inner) }
+  ring = extrude(plan, thick)
+  rims = chamfer(edges(ring.top, ring.sides), 3)
+  // Small slotted screw heads
+  sketch screw_plan on xy(thick - 1) { screws = repeat(circle(d: 17), at: ring(center: [0, 0], d: (outer + inner) / 2, count: holes, start: 5 deg)) }
+  screws = extrude(screw_plan, 5)
+  color screws "#e3e7ea"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

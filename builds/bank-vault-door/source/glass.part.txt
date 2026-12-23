@@ -1,0 +1,12 @@
+partdown 2
+part "Glass cover" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#dbeef2"
+  made by cut then "tempering"
+  param d: length = 1708 "Diameter"
+  param thick: length = 24 in 12..30 "Thickness"
+  // Flat round pane
+  sketch plan on xy { pane = circle(d: d) }
+  pane = extrude(plan, thick)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

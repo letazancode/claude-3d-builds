@@ -1,0 +1,19 @@
+partdown 2
+part "Solar cells" {
+  material "Silicon" (density: 0.00233 g/mm3)
+  color "#2b4a80"
+  bought
+  mass 1000 g
+  use panel = part("solar.part")
+  // Dark film, inside the panel's edge
+  let inner = formula(is: polygon([[101, -30], [161, -420], [383, -420], [383, 420], [161, 420], [101, 30]]))
+  sketch film_plan on xy { outline = inner() }
+  film = extrude(film_plan, 1)
+  // Raised cells
+  sketch cells_plan on film.top {
+    area = inner()
+    cells = repeat(rect(panel.cell, panel.cell, corner: 7), at: spread(area, step: panel.cell + 4, margin: panel.cell * 0.51, center: [347, 0]))
+  }
+  cells = extrude(cells_plan, 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

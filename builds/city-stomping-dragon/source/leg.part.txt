@@ -1,0 +1,26 @@
+partdown 2
+part "Leg" {
+  material "PLA"
+  color "#2f8f6b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param toe: count = -1 in -1..1 "Way the toes point"
+  param guide: length = 36 "Guide above the axle"
+  // A thigh, a knee and a hock. The long slot rides on a fixed pin, so the foot swings.
+  sketch plan on xy {
+    thigh = slot(from: [0, 46], to: [0, 0], width: 17)
+    hip = circle(d: 25, center: [-1 * toe, 3])
+    calf = slot(from: [0, 0], to: [toe * 6, -19], width: 21, end_width: 14)
+    hock = slot(from: [toe * 6, -19], to: [0, -33.8], width: 14, end_width: 13)
+    spur = polygon([[-2 * toe, -14], [-15 * toe, -21], [-1 * toe, -31]], corner: 1)
+    outline = round(thigh + hip + calf + hock + spur, 2) - slot(from: [0, 27.5], to: [0, 44.5], width: 6.6) - circle(d: 7.5)
+  }
+  leg = extrude(plan, 8)
+  rim = chamfer(edges(leg.top, leg.sides), 0.8)
+  // The tenon plugs into the foot.
+  sketch tenon_plan on xy(1.5) { tenon = rect(8, 16, center: [0, -43]) }
+  tenon = extrude(tenon_plan, 5)
+  frame hip_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slot_axis = place(origin: [0, guide, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame ankle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

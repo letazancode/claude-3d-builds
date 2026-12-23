@@ -1,0 +1,60 @@
+partdown 2
+// Open top section: a tall hall with a roof that carries the pivot shaft of the weight.
+part "Crown" {
+  use storey = part("storey.part")
+  use weight = part("weight.part")
+  material "6061-T6"
+  color "#e4e8ec"
+  made by machine then weld then coat
+  param pivot_z: length = 324 in 280..340 "Pivot height"
+  param floor_t: length = 9 in 8..14 "Hall floor thickness"
+  param roof_t: length = 12 in 10..24 "Roof thickness"
+  let hw = storey.wide / 2
+  let hd = storey.deep / 2
+  let bevel = storey.bevel
+  let gap = storey.gap + 12
+  let roof_z = pivot_z + 22
+  let plate = [[-hw + bevel, -hd], [hw - bevel, -hd], [hw, -hd + bevel], [hw, hd - bevel], [hw - bevel, hd], [-hw + bevel, hd], [-hw, hd - bevel], [-hw, -hd + bevel]]
+  // Hall floor
+  sketch floor_plan on xy(gap) { outline = polygon(plate) }
+  hall_floor = extrude(floor_plan, floor_t)
+  // Four magnet cups under the floor
+  sketch feet_plan on xy(storey.stand) { feet = repeat(circle(d: 38), at: grid(center: [0, 0], count: [2, 2], step: [2 * storey.pad_x, 150])) }
+  feet = extrude(feet_plan, gap + 1 - storey.stand)
+  // Four corner columns of the open hall
+  sketch post_plan on xy(gap + 1) { posts = repeat(circle(d: 16), at: grid(center: [0, 0], count: [2, 2], step: [storey.wide - 40, storey.deep - 40])) }
+  posts = extrude(post_plan, roof_z - gap)
+  // Roof slab, two upper tiers and a short mast
+  sketch roof_plan on xy(roof_z) { outline = polygon(plate) }
+  roof = extrude(roof_plan, roof_t)
+  sketch tier_plan on roof.top { tier = rect(150, 130, corner: 14) }
+  tier = extrude(tier_plan, 20)
+  tier_rim = chamfer(edges(tier.top, tier.sides), 6)
+  sketch tier_two_plan on tier.top { tier_two = rect(92, 78, corner: 10) }
+  tier_two = extrude(tier_two_plan, 16)
+  tier_two_rim = chamfer(edges(tier_two.top, tier_two.sides), 4)
+  let mast_z = roof_z + roof_t + 30
+  sketch mast_plan on xz { half = polygon([[0, mast_z], [10, mast_z], [10, mast_z + 16], [6, mast_z + 24], [2.5, mast_z + 110], [0, mast_z + 110]]) }
+  mast = revolve(mast_plan, axis: y)
+  // Two bearing blocks under the roof
+  sketch block_plan on xz(-44) { block = rect(46, 40, center: [0, pivot_z + 4]) }
+  block = extrude(block_plan, 16, down: true)
+  block_front = mirror(block, across: xz)
+  // Rotary viscous damper can on the front end of the shaft
+  sketch can_plan on xz(62) { can = circle(d: 44, center: [0, pivot_z]) + rect(20, 24, center: [0, pivot_z + 12]) }
+  can = extrude(can_plan, 20)
+  // Bore for the shaft of the weight, through both blocks
+  sketch bore_plan on xz { bore = circle(d: 13, center: [0, pivot_z]) }
+  bore = cut(bore_plan)
+  color feet.sides "#e8702a"
+  color can "#e8702a"
+  frame cup_1 = place(origin: [-storey.pad_x, -75, storey.stand], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_2 = place(origin: [storey.pad_x, -75, storey.stand], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_3 = place(origin: [-storey.pad_x, 75, storey.stand], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_4 = place(origin: [storey.pad_x, 75, storey.stand], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, 0, pivot_z], z: [0, -1, 0], x: [1, 0, 0])
+  // Lock bar places: in front (locks the ball) and behind (parked)
+  frame lock_on = place(origin: [0, -hd + 12, pivot_z - weight.length], z: [0, -1, 0], x: [1, 0, 0])
+  frame lock_off = place(origin: [0, hd, pivot_z - weight.length], z: [0, -1, 0], x: [1, 0, 0])
+}

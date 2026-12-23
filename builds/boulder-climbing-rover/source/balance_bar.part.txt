@@ -1,0 +1,23 @@
+partdown 2
+part "Balance bar" {
+  material "7075-T6"
+  color "#e8622a"
+  made by machine then coat
+  mass 4000 g
+  param reach: length = 510 in 480..540 "Centre to rocker pin"
+  // why: the pin leans with the rocker, so the slot is twice the pin's width
+  // Tapered beam with a slot at each end for the rocker pin
+  sketch plan on xy {
+    half_beam = polygon([[-46, 0], [-26, reach - 40], [-40, reach + 6], [-40, reach + 44], [40, reach + 44], [40, reach + 6], [26, reach - 40], [46, 0]], corner: 6)
+    hub = circle(d: 120)
+    window = polygon([[-22, 90], [-13, reach - 70], [13, reach - 70], [22, 90]], corner: 5)
+    pin_slot = slot(from: [0, reach - 8], to: [0, reach + 16], width: 48)
+    outline = half_beam + mirror(half_beam, across: x) + hub - window - mirror(window, across: x) - pin_slot - mirror(pin_slot, across: x)
+  }
+  beam = extrude(plan, 26)
+  // Pivot cap and its bolts
+  sketch cap_plan on beam.top { cap = circle(d: 74) }
+  cap = extrude(cap_plan, 12)
+  bolts = hole(beam.top, at: ring(center: [0, 0], d: 96, count: 8), d: 9, depth: 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 2
+// Connecting rod from the off-centre disc to the table lug.
+part "Connecting rod" {
+  use flywheel = part("flywheel.part")
+  material "7075-T6"
+  color "#eef1f3"
+  made by machine
+  param length: length = 260 in 200..320 "Centre to centre length"
+  // Strap ring, bar and small end in one outline
+  sketch rod_plan on xz(-9) {
+    strap = circle(d: flywheel.sheave_d + 34)
+    bar = polygon([[0, -22], [length, -13], [length, 13], [0, 22]])
+    small_end = circle(d: 44, center: [length, 0])
+    bore = circle(d: flywheel.sheave_d + 0.6)
+    pin_bore = circle(d: 20.6, center: [length, 0])
+    outline = strap + bar + small_end - bore - pin_bore
+  }
+  rod = extrude(rod_plan, 18)
+  // Long pocket that lightens the bar
+  sketch pocket_plan on rod.front { pocket = slot(from: [80, 0], to: [length - 42, 0], width: 16, end_width: 10) }
+  pocket = cut(pocket_plan, depth: 5)
+  frame big = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame small = place(origin: [length, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

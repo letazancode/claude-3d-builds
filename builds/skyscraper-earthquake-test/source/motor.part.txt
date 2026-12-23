@@ -1,0 +1,27 @@
+partdown 2
+// Electric gear motor with its foot. The shaft points to the front.
+part "Drive motor" {
+  material "Cast aluminium" (density: 0.0027 g/mm3)
+  mass 24000 g
+  color "#5f6b76"
+  bought
+  param axis_z: length = 76 in 70..90 "Shaft height above the foot"
+  param body_d: length = 136 in 110..146 "Motor diameter"
+  // Foot plate
+  sketch foot_plan on xy { foot = rect(170, 200, corner: 6) }
+  foot = extrude(foot_plan, 12)
+  // Round body with cooling ribs
+  sketch body_plan on xz(-130) { body = circle(d: body_d - 14, center: [0, axis_z]) + repeat(rect(body_d, 5), at: [[0, axis_z - 36], [0, axis_z - 18], [0, axis_z], [0, axis_z + 18], [0, axis_z + 36]]) & circle(d: body_d, center: [0, axis_z]) }
+  body = extrude(body_plan, 220)
+  // Saddle between the foot and the body
+  sketch saddle_plan on xz(-90) { saddle = rect(100, 50, center: [0, 30]) }
+  saddle = extrude(saddle_plan, 170)
+  // Gearbox flange on the front
+  sketch flange_plan on xz(88) { flange = circle(d: 120, center: [0, axis_z]) }
+  flange = extrude(flange_plan, 40)
+  // Bearing nose
+  sketch nose_plan on xz(126) { nose = circle(d: 62, center: [0, axis_z]) }
+  nose = extrude(nose_plan, 78)
+  frame foot_mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, -206, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+}

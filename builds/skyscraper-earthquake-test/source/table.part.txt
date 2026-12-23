@@ -1,0 +1,46 @@
+partdown 2
+// Sliding table: a drilled aluminium platform on four bearing blocks, with two tower plinths.
+part "Shake table" {
+  use base = part("base.part")
+  material "6061-T6"
+  color "#c3c9cf"
+  made by machine then weld then drill
+  param length: length = 1180 in 1000..1400 "Table length"
+  param width: length = 430 in 380..520 "Table width"
+  param thick: length = 26 in 18..40 "Table thickness"
+  param spacing: length = 620 in 520..800 "Distance between the towers"
+  param plinth: length = 18 in 10..30 "Plinth height"
+  param lug_x: length = 145.4 in 100..200 "Connecting rod lug position"
+  param lug_z: length = -130 in -200..-80 "Connecting rod lug height"
+  // Platform above the rails
+  sketch plate_plan on xy(32) { plate = rect(length, width, corner: 12) }
+  plate = extrude(plate_plan, thick)
+  // Threaded holes along the front and the back
+  edge_holes = hole(plate.top, at: grid(center: [0, 0], count: [15, 2], step: [78, 390]), d: 9, depth: 10)
+  // Four bearing blocks that straddle the rails
+  sketch block_plan on xy(6) { blocks = repeat(rect(110, 56, corner: 4), at: grid(center: [0, 0], count: [2, 2], step: [length - 260, base.track])) }
+  blocks = extrude(block_plan, 27)
+  sketch groove_plan on yz { grooves = repeat(rect(21, 14, center: [0, 12]), at: [[-base.track / 2, 0], [base.track / 2, 0]]) }
+  grooves = cut(groove_plan)
+  // Bolted plinth under each tower
+  sketch plinth_plan on plate.top { plinths = repeat(rect(320, 222, corner: 10), at: [[-spacing / 2, 0], [spacing / 2, 0]]) }
+  plinths = extrude(plinth_plan, plinth)
+  plinth_rim = chamfer(edges(plinths.top, plinths.sides), 3)
+  // Four bolts on each plinth
+  sketch bolt_plan on plinths.top { bolts = repeat(ngon(6, across: 16), at: mirrored([[spacing / 2 - 140, 90], [spacing / 2 + 140, 90]], across: both)) }
+  bolts = extrude(bolt_plan, 6)
+  // Lug that takes the push of the connecting rod
+  sketch lug_plan on xz(width / 2 - 2) { lug = polygon([[lug_x - 70, 34 + thick - 4], [lug_x - 26, lug_z], [lug_x + 26, lug_z], [lug_x + 70, 34 + thick - 4]]) + circle(d: 52, center: [lug_x, lug_z]) - circle(d: 30, center: [lug_x, -20]) - circle(d: 20, center: [lug_x, -68]) }
+  lug = extrude(lug_plan, 12)
+  // Pin of the lug
+  sketch pin_plan on xz(width / 2 + 8) { pin = circle(d: 20, center: [lug_x, lug_z]) }
+  pin = extrude(pin_plan, 40)
+  color plinths "#7d8c9b"
+  color pin "#8b949d"
+  color bolts "#e6e9ec"
+  let axis_z = 32 + thick + plinth + 6
+  frame rail = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame tower_a = place(origin: [-spacing / 2, 0, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame tower_b = place(origin: [spacing / 2, 0, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame lug_pin = place(origin: [lug_x, -width / 2 - 27, lug_z], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Idler cap" {
+  material "360 brass"
+  color "#c9a14a"
+  made by turn
+  // Turned cap that keeps an idler gear on its stud
+  sketch half on xz { half = polygon([[0, 0], [62, 0], [62, 6], [54, 14], [0, 14]]) }
+  cap = revolve(half, axis: y)
+  sketch screw_plan on cap.top { screws = repeat(circle(d: 16), at: ring(center: [0, 0], d: 64, count: 3)) }
+  screws = extrude(screw_plan, 6)
+  color screws "#e3e7ea"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

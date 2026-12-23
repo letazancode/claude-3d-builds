@@ -1,0 +1,30 @@
+partdown 2
+part "Insulation blanket" {
+  material "Polyimide film" (density: 0.00142 g/mm3)
+  color "#d2a24a"
+  made by cut then sew
+  mass 2000 g
+  use body = part("chassis.part")
+  let low = body.belly + 96
+  let half = body.width / 2
+  let end = body.length / 2
+  // Backing sheet, one band round the body
+  sketch band_plan on xy(low) {
+    body_shape = polygon([[-end + 26, -half], [end - 26, -half], [end, -half + 26], [end, half - 26], [end - 26, half], [-end + 26, half], [-end, half - 26], [-end, -half + 26]])
+    band = offset(body_shape, 1.6) - body_shape
+  }
+  band = extrude(band_plan, 84)
+  // Opening for the rocker shaft housings
+  sketch opening on xz { round_gap = circle(d: 194, center: [0, body.pivot_z + 10]) }
+  gap = cut(opening)
+  // Quilted pads on the left side
+  sketch left_pads on xz(-half) { pads = repeat(rect(98, 76, corner: 8), at: mirrored(grid(center: [310, low + 42], count: [4, 1], step: [104, 82]), across: y)) }
+  left = extrude(left_pads, 9, down: true, draft: 30 deg)
+  // Quilted pads on the right side
+  sketch right_pads on xz(half) { pads = repeat(rect(98, 76, corner: 8), at: mirrored(grid(center: [310, low + 42], count: [4, 1], step: [104, 82]), across: y)) }
+  right = extrude(right_pads, 9, draft: 30 deg)
+  // Quilted pads on the front
+  sketch front_pads on yz(end) { pads = repeat(rect(98, 76, corner: 8), at: grid(center: [0, low + 42], count: [5, 1], step: [104, 82])) }
+  front = extrude(front_pads, 9, draft: 30 deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

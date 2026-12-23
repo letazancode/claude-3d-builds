@@ -1,0 +1,11 @@
+partdown 2
+part "Shaft bush" {
+  material "360 brass"
+  color "#c9a14a"
+  made by turn
+  param length: length = 60 "Length"
+  // Plain brass sleeve round the wheel shaft
+  sketch plan on xy { ring = circle(d: 103.6) - circle(d: 80.4) }
+  ring = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

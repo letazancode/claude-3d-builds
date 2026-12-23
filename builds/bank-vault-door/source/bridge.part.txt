@@ -1,0 +1,25 @@
+partdown 2
+part "Front bridge" {
+  material "1018 steel"
+  color "#46606a"
+  made by machine then coat
+
+  // Three-arm plate that holds the front end of the wheel shaft
+  sketch plan on xz(-92) {
+    arms = circle(r: 128) + turn(spin(slot(from: [0, 0], to: [430, 0], width: 104, end_width: 124), count: 3), 30 deg)
+    outline = round(arms, 40) - circle(d: 104)
+  }
+  plate = extrude(plan, 38)
+  plate_rim = chamfer(edges(plate.end), 5)
+
+  // Sleeve that passes through the glass
+  sketch sleeve_plan on xz(-60) { sleeve = circle(r: 96) - circle(d: 104) }
+  sleeve = extrude(sleeve_plan, 100)
+
+  // Cap screws into the pillars
+  sketch screw_plan on xz(-56) { screws = repeat(circle(d: 60) - ngon(6, across: 26), at: ring(center: [0, 0], d: 860, count: 3, start: 30 deg)) }
+  screws = extrude(screw_plan, 12)
+  color screws "#c9a14a"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

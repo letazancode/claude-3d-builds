@@ -1,0 +1,20 @@
+partdown 2
+// Four disc spring stacks in the gap below a hinged storey. They push the storey back upright.
+part "Spring set" {
+  use storey = part("storey.part")
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#5b6671"
+  bought
+  let h = storey.pad_low + storey.gap / 2 - 0.1
+  sketch plan on xy {
+    outline = repeat(circle(d: 26), at: grid(center: [0, 0], count: [2, 2], step: [2 * storey.pad_x, 150]))
+  }
+  stacks = extrude(plan, h)
+  // Thin shim plate that joins the four stacks
+  sketch shim_plan on xy(h - 1.2) { shim = rect(2 * storey.pad_x + 40, 190, corner: 10) - rect(2 * storey.pad_x - 40, 110, corner: 6) }
+  shim = extrude(shim_plan, 1.2)
+  // Groove that shows the separate discs
+  sketch groove_plan on xy(h / 2 - 0.6) { grooves = repeat(circle(d: 27) - circle(d: 22), at: grid(center: [0, 0], count: [2, 2], step: [2 * storey.pad_x, 150])) }
+  grooves = cut(groove_plan, depth: 1.2, both: true)
+  frame top = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
+}

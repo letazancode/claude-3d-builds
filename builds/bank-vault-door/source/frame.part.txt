@@ -1,0 +1,53 @@
+partdown 2
+part "Round frame" {
+  material "304 stainless"
+  color "#aeb4b9"
+  made by forge then machine then drill
+
+  param axis_height: length = 1160 "Door center above the floor"
+  param gap: length = 10 in 9..14 "Gap round the door"
+  param flange_r: length = 1390 "Outer radius of the frame"
+  param bolt_y: length = 165 "Depth of the bolts"
+  param socket_d: length = 90 in 86..96 "Bolt socket diameter"
+  param bolt_count: count = 24 "Number of sockets"
+  param hinge_x: length = 1250 "Hinge line to door center"
+  param hinge_y: length = 160 "Hinge line in front of the door"
+
+  // Stepped, slightly tapered bore that the plug door sits in
+  sketch ring_half on xy {
+    outline = polygon([[1050 + gap, -20], [flange_r - 14, -20], [flange_r, -6], [flange_r, 60], [1240, 60], [1240, 480], [900 + gap, 480], [900 + gap, 450], [915 + gap, 372], [940 + gap, 372], [950 + gap, 302], [975 + gap, 302], [1005 + gap, 72], [1050 + gap, 72]])
+  }
+  ring = revolve(ring_half, axis: y)
+
+  // Thick pad that carries the hinge brackets
+  sketch pad_plan on xz(20) { pad = rect(330, 1240, center: [-hinge_x - 20, 0], corner: 40) - circle(r: 1240) }
+  hinge_pad = extrude(pad_plan, 80, down: true)
+
+  // Row of domed frame bolts on the flange
+  sketch stud_plan on xz(18) { studs = repeat(circle(d: 58), at: ring(center: [0, 0], d: 2560, count: 24)) - rect(500, 1400, center: [-1300, 0]) }
+  studs = extrude(stud_plan, 20)
+  stud_rims = chamfer(edges(studs.end), 6)
+
+  // One round socket for each locking bolt
+  frame socket_seat = place(origin: [980 * cos(7.5 deg), bolt_y, 980 * sin(7.5 deg)], z: [-cos(7.5 deg), 0, -sin(7.5 deg)], x: [0, 1, 0])
+  sketch socket_plan on socket_seat { socket = circle(d: socket_d) }
+  socket = cut(socket_plan, depth: 145)
+  sockets = spin(socket, count: bolt_count, about: y)
+
+  // Fine turned groove outside the bolt row
+  sketch groove_plan on xz(20) { groove = circle(r: 1346) - circle(r: 1340) }
+  groove = cut(groove_plan, depth: 4)
+
+  // Sight ports, so the bolt tips show from the front
+  sketch port_plan on xz(30) { ports = repeat(circle(d: 38), at: ring(center: [0, 0], d: 2176, count: bolt_count, start: 7.5 deg)) }
+  ports = cut(port_plan, depth: 30 + bolt_y)
+
+  // The frame stands flat on the floor
+  floor_cut = cut(below: xy(-axis_height))
+
+  frame base = place(origin: [0, 0, -axis_height], z: [0, 0, 1])
+  frame center = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame hinge_line = place(origin: [-hinge_x, -hinge_y, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame bearing_top = place(origin: [-hinge_x, -hinge_y, 335], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_low = place(origin: [-hinge_x, -hinge_y, -368], z: [0, 0, 1], x: [1, 0, 0])
+}

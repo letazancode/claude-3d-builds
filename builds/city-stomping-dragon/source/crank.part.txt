@@ -1,0 +1,18 @@
+partdown 2
+part "Crank" {
+  material "PLA"
+  color "#f2a531"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param radius: length = 24 in 18..25 "Crank radius"
+  // The long hub passes between the legs, and the arm turns outside them.
+  sketch hub_plan on xy(25.4) { hub = circle(d: 13) - ngon(6, across: 7.2) }
+  hub = extrude(hub_plan, 19)
+  sketch arm_plan on xy(42) { arm = slot(from: [0, 0], to: [0, radius], width: 15, end_width: 12) - ngon(6, across: 7.2) }
+  arm = extrude(arm_plan, 5)
+  sketch pin_plan on xy(46) { pin = circle(d: 6, center: [0, radius]) }
+  pin = extrude(pin_plan, 23)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame knob_axis = place(origin: [0, radius, 47.4], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 25.4], z: [0, 0, -1], x: [1, 0, 0])
+}

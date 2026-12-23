@@ -1,0 +1,30 @@
+partdown 2
+part "Locking bolt" {
+  material "304 stainless"
+  color "#e3e7ea"
+  made by turn then machine
+
+  param d: length = 84 in 76..86 "Bolt diameter"
+  param length: length = 400 "Bolt length"
+  param pin_back: length = 330 "Tip to drive pin"
+  param pin_d: length = 22 in 20..22.4 "Drive pin diameter"
+
+  // Thick round bar, tip at the origin
+  sketch bar_plan on xy(-length) { bar = circle(d: d) }
+  bar = extrude(bar_plan, length)
+  tip = chamfer(edges(bar.top, bar.sides), 12)
+  tail = chamfer(edges(bar.bottom, bar.sides), 6)
+
+  // Brass bands that make the sliding easy to see
+  sketch band_half on xz { bands = rect(4, 26, center: [d / 2, -250]) + rect(4, 10, center: [d / 2, -285]) }
+  bands = cut(band_half, axis: y)
+  color bands "#c9a14a"
+  color tip "#d8b25a"
+  color bar.top "#d8b25a"
+
+  // Drive pin that rides in a spiral slot of the cam ring
+  sketch pin_plan on yz { pin = circle(d: pin_d, center: [0, -pin_back]) }
+  pin = extrude(pin_plan, 101, down: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

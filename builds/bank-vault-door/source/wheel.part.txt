@@ -1,0 +1,43 @@
+partdown 2
+part "Hand wheel" {
+  material "304 stainless"
+  color "#d3d7da"
+  made by forge then turn then machine
+
+  param wheel_r: length = 345 in 300..380 "Wheel radius"
+  param rim_d: length = 58 in 40..64 "Rim thickness"
+  param stand: length = 270 in 250..320 "Wheel in front of the door"
+  param spokes: count = 8 in 5..10 "Spokes"
+
+  // Shaft from the wheel, through the sun gear, into the rear bush
+  sketch shaft_plan on xz(-346) { shaft = circle(d: 80) }
+  shaft = extrude(shaft_plan, 346 + stand)
+
+  // Small sun gear that turns the three idlers
+  sketch sun_plan on xz(-262) { sun = gear(18, module: 8, turn: 10 deg, backlash: 0.3) }
+  sun = extrude(sun_plan, 40)
+
+  // Round wheel rim
+  sketch rim_half on xy { rim = circle(d: rim_d, center: [wheel_r, -stand]) }
+  rim = revolve(rim_half, axis: y)
+
+  // Turned hub with a stepped nose
+  sketch hub_half on xy { hub = polygon([[0, -stand - 78], [40, -stand - 78], [48, -stand - 70], [48, -stand - 56], [84, -stand - 56], [92, -stand - 48], [112, -stand - 30], [112, -stand + 34], [70, -stand + 64], [0, -stand + 64]]) }
+  hub = revolve(hub_half, axis: y)
+
+  // Tapered spokes that run out past the rim
+  sketch bars_plan on xz(stand - 18) { bars = spin(polygon([[60, 25], [60, -25], [wheel_r + 20, -16], [wheel_r + 20, 16]]), count: spokes) }
+  bars = extrude(bars_plan, 36)
+
+  // Round enamel grips on the spoke ends
+  sketch grip_half on xy { grip = polygon([[wheel_r + 14, -stand], [wheel_r + 14, -stand - 17], [wheel_r + 34, -stand - 17], [wheel_r + 42, -stand - 23], [wheel_r + 108, -stand - 27], [wheel_r + 128, -stand - 23], [wheel_r + 136, -stand - 12], [wheel_r + 136, -stand]]) }
+  grip = revolve(grip_half, axis: x, at: -stand)
+  grips = spin(grip, count: spokes, about: y)
+  color grip "#46606a"
+  color grips "#46606a"
+
+  // Brass nose on the hub
+  color hub.near([20, -stand - 78, 0]) "#c9a14a"
+
+  frame axis = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

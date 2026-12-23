@@ -1,0 +1,38 @@
+partdown 2
+part "Wing" {
+  material "PLA"
+  color "#d9482b"
+  made by print(walls: 3, infill: 20)
+  or made by print, material "PETG"
+  param s: count = 1 in -1..1 "Side"
+  let tips = [[s * 134, -34], [s * 122, 26], [s * 84, 54], [s * 40, 58]]
+  let wrist = [s * 58, -44]
+  // A thin skin with scalloped edges.
+  sketch skin_plan on xy(-1.2) {
+    skin = path([s * 10, -9], line(wrist), line(tips[0]), arc(tips[1], through: [s * 114, -4]), arc(tips[2], through: [s * 98, 30]), arc(tips[3], through: [s * 63, 44]), arc([s * 10, 9], through: [s * 27, 27]))
+  }
+  skin = extrude(skin_plan, 1.4)
+  // The arm and fingers stiffen the skin.
+  sketch bone_plan on xy(-1.2) {
+    arm = slot(from: [s * 4, 0], to: wrist, width: 13, end_width: 9)
+    lead = slot(from: wrist, to: tips[0], width: 9, end_width: 3)
+    second = slot(from: wrist, to: tips[1], width: 7, end_width: 2.6)
+    third = slot(from: wrist, to: tips[2], width: 7, end_width: 2.6)
+    fourth = slot(from: wrist, to: tips[3], width: 7, end_width: 2.6)
+    claw = polygon([[s * 53, -45], [s * 55, -62], [s * 63, -46]], corner: 1)
+    outline = arm + lead + second + third + fourth + claw
+  }
+  bones = extrude(bone_plan, 4.2)
+  // The hinge turns on a steel pin.
+  sketch barrel_plan on xz(10) { barrel = circle(d: 8.6) + rect(12, 4.2, center: [s * 6, 0.9]) }
+  barrel = extrude(barrel_plan, 20, down: true)
+  // The short fork reaches in to the lifter.
+  sketch fork_plan on xz(-4.5 * s) {
+    fork = slot(from: [0, 0], to: [s * -12.2, 0], width: 8.8) - slot(from: [s * -9, 0], to: [s * -20, 0], width: 4.4)
+  }
+  fork = extrude(fork_plan, 5, both: true)
+  bore = hole(barrel.start, at: [0, 0, 0], d: 3.4)
+  frame hinge = place(origin: [0, 0, 0], z: [0, -s, 0], x: [s, 0, 0])
+  frame fork_axis = place(origin: [s * -10.5, 0, 0], z: [0, -s, 0], x: [s, 0, 0])
+  frame print_bed = place(origin: [s * 60, 0, -1.2], z: [0, 0, -1], x: [1, 0, 0])
+}

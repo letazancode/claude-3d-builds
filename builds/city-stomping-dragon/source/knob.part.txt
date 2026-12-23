@@ -1,0 +1,11 @@
+partdown 2
+part "Knob" {
+  material "PLA"
+  color "#d9482b"
+  made by print(walls: 4, infill: 30)
+  or made by turn, material "Beech"
+  // It spins freely in the fingers.
+  sketch half on xz { half = path([3.3, 0], line([6, 0]), spline([[7.6, 7], [6.4, 14], [7, 18]]), line([5.5, 20]), line([3.3, 20])) }
+  knob = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

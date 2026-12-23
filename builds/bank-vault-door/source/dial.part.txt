@@ -1,0 +1,22 @@
+partdown 2
+part "Dial and knob" {
+  material "360 brass"
+  color "#c9a14a"
+  made by turn then engrave
+  // Brass bezel, for looks only
+  sketch bezel_plan on xy { bezel = circle(d: 124) }
+  bezel = extrude(bezel_plan, 12)
+  bezel_rim = chamfer(edges(bezel.top, bezel.sides), 3)
+  // Dark dial face with raised marks
+  sketch face_plan on bezel.top { face = circle(d: 104) }
+  face = extrude(face_plan, 6)
+  color face "#2c3a40"
+  sketch mark_plan on face.top { marks = spin(rect(12, 2, center: [43, 0]), count: 40) }
+  marks = extrude(mark_plan, 1.2)
+  color marks "#f0ead8"
+  // Small fluted knob
+  sketch knob_plan on face.top { knob = circle(d: 48) - spin(circle(d: 7, center: [25, 0]), count: 20) }
+  knob = extrude(knob_plan, 36)
+  color knob "#d9dde0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

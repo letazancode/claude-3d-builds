@@ -1,0 +1,35 @@
+partdown 2
+part "Rib cage" {
+  material "PLA"
+  color "#f0e2c4"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param axle_z: length = 62 "Height of the axles"
+  param axle_y: length = 50 "Axles from the middle"
+  let axles = [[-axle_y, axle_z], [0, axle_z], [axle_y, axle_z]]
+  let guides = [[-axle_y, axle_z + 36], [axle_y, axle_z + 36]]
+  let spots = [[-28, 38], [28, 38], [-27, 99], [27, 99]]
+  let edge = formula(is: polygon([[-85, 58], [-74, 34], [-36, 30], [36, 31], [72, 34], [82, 53], [85, 74], [77, 92], [57, 101], [26, 103], [-44, 103], [-82, 101], [-88, 84]], corner: 9))
+  let rib = formula(x, lean, is: stroke([x, 31], spline([[x + lean, 48], [x + lean * 1.2, 72], [x, 103]]), width: 4.2))
+
+  // An open frame of ribs holds the near ends of the shafts, and shows the gears.
+  sketch frame_plan on yz(20) {
+    rim = edge() - offset(edge(), -5.5)
+    spine = stroke([-86, axle_z], line([85, axle_z]), width: 5)
+    ribs = (rib(-66, -9) + rib(-28, -6) + rib(28, 6) + rib(62, 9)) & edge()
+    hubs = repeat(circle(d: 17), at: axles)
+    pads = repeat(circle(d: 10), at: guides) + repeat(circle(d: 9), at: spots)
+    bores = repeat(circle(d: 8.5), at: axles)
+    screws = repeat(circle(d: 3.3), at: spots)
+    outline = rim + spine + ribs + hubs + pads - bores - screws
+  }
+  cage = extrude(frame_plan, 4.8)
+
+  // Two fixed pins steer the left legs.
+  sketch pin_plan on yz(24) { pins = repeat(circle(d: 6), at: guides) }
+  guide_pins = extrude(pin_plan, 13.6)
+  sketch stub_plan on yz(37) { stubs = repeat(circle(d: 4), at: guides) }
+  guide_stubs = extrude(stub_plan, 3.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [20, 0, 62], z: [-1, 0, 0], x: [0, 1, 0])
+}

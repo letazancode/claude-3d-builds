@@ -1,0 +1,13 @@
+partdown 2
+part "Eye" {
+  material "PLA"
+  color "#ffd23f"
+  made by print(walls: 3, infill: 100)
+  or bought
+  sketch plan on xy { half = path([0, -2], line([4, -2]), line([4, 0]), arc([0, 3], center: [0, -1.1666], way: ccw)) }
+  eye = revolve(plan, axis: y)
+  // The slit of the pupil.
+  sketch slit_plan on xz(-1.2) { slit = ellipse(1.6, 6.4) }
+  slit = cut(slit_plan, depth: 9, from: 0)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

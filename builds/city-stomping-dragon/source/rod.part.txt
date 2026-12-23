@@ -1,0 +1,14 @@
+partdown 2
+part "Jaw rod" {
+  material "PETG"
+  color "#d9482b"
+  made by print(walls: 5, infill: 100)
+  or made by machine, material "360 brass"
+  // A ring rides on the front cam, and a small eye pushes the jaw.
+  sketch plan on yz(-2.4) {
+    outline = circle(d: 28, center: [-50, 58]) + slot(from: [-50, 58], to: [-80.7, 156], width: 7) + circle(d: 8.6, center: [-80.7, 156]) - circle(d: 20.5, center: [-50, 58]) - circle(d: 3.3, center: [-80.7, 156])
+  }
+  rod = extrude(plan, 4.8)
+  frame ring_axis = place(origin: [0, -50, 58], z: [1, 0, 0], x: [0, 1, 0])
+  frame eye_axis = place(origin: [0, -80.7, 156], z: [1, 0, 0], x: [0, 1, 0])
+}

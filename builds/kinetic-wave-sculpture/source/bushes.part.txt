@@ -1,0 +1,18 @@
+partdown 2
+part "Bush strip" {
+  material "360 brass"
+  color "#d3a94e"
+  made by machine
+  param count: count = 48 in 8..60 "Stations"
+  param pitch: length = 50 in 46..70 "Station spacing"
+  param rod: length = 12 in 8..16 "Rod size"
+
+  let spots = row(from: [-(count - 1) * pitch / 2, 0], to: [(count - 1) * pitch / 2, 0], count: count)
+  // Strip that lies on the beam
+  sketch strip_plan on xy { outline = rect(count * pitch + 10, 30, corner: 3) - repeat(circle(d: rod + 0.6), at: spots) }
+  strip = extrude(strip_plan, 3)
+  // A raised bush around each rod
+  sketch collar_plan on strip.top { rings = repeat(circle(d: 21), at: spots) - repeat(circle(d: rod + 0.6), at: spots) }
+  collars = extrude(collar_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

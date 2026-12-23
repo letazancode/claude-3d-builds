@@ -1,0 +1,23 @@
+partdown 2
+part "Flange bearing" {
+  material "360 brass"
+  color "#d3a94e"
+  bought
+  param bore: length = 30 in 20..40 "Shaft size"
+  param flange: length = 96 in 80..120 "Flange size"
+
+  // Round flange
+  sketch flange_plan on xy { outline = circle(d: flange) - circle(d: bore + 0.4) }
+  plate = extrude(flange_plan, 8)
+  // Raised housing around the shaft
+  sketch hub_plan on plate.top { outline = circle(d: 58) - circle(d: bore + 0.4) }
+  hub = extrude(hub_plan, 7)
+  hub_edge = chamfer(edges(hub.end, convex), 2)
+  // Spigot that sits in the plate
+  sketch spigot_plan on plate.bottom { outline = circle(d: 51.8) - circle(d: bore + 0.4) }
+  spigot = extrude(spigot_plan, 9)
+  // Six cap screws
+  sketch screw_plan on plate.top { heads = repeat(circle(d: 10), at: ring(center: [0, 0], d: 78, count: 6)) }
+  screws = extrude(screw_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Camera face plate" {
+  material "6061-T6"
+  color "#5b626a"
+  made by machine then coat
+  param width: length = 290 in 200..340 "Plate width"
+  param height: length = 82 in 60..100 "Plate height"
+  sketch plan on xy { outline = rect(height, width, corner: 12) }
+  plate = extrude(plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame window_a = place(origin: [0, width / 2 - 42, 4], z: [0, 0, 1], x: [1, 0, 0])
+  frame window_b = place(origin: [0, 42 - width / 2, 4], z: [0, 0, 1], x: [1, 0, 0])
+  frame window_mid = place(origin: [0, 0, 4], z: [0, 0, 1], x: [1, 0, 0])
+}

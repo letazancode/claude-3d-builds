@@ -1,0 +1,19 @@
+partdown 2
+part "Tail" {
+  material "PLA"
+  color "#2f8f6b"
+  made by print(walls: 3, infill: 10, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  let spike = formula(y, z, lean, size, is: slab(polygon([[-6 * size, -3], [6 * size, -3], [5 * size, 11 * size]], corner: 0.8), 5, on: yz, round: 3, turn: [lean, 0, 0], at: [0, y, z]))
+  // The tail sweeps down, then curls up to a flat blade.
+  figure = sculpt([
+    limb([[0, 84, 73], [0, 112, 64], [0, 142, 56], [0, 170, 60], [0, 190, 78], [0, 196, 98]], d: [[38, 44, 50], [29, 32, 36], [20, 24, 23], [14, 16, 15], [9, 10, 10], [6, 6, 8]]),
+    slab(polygon([[0, -14], [17, 2], [7, 4], [0, 28], [-7, 4], [-17, 2]], corner: 1.5), 6, on: xz, round: 5, at: [0, 197, 104]),
+    spike(103, 85, -18 deg, 1), spike(122, 76, -16 deg, 0.9), spike(140, 68, -8 deg, 0.75), spike(157, 65, 12 deg, 0.6)
+  ], blend: 4, detail: 0.7)
+  base_cut = cut(above: xz(-94))
+  sketch socket_plan on xz(-93) { socket = rect(12.4, 16.4, center: [0, 74], corner: 3) }
+  socket = cut(socket_plan, depth: 8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 94, 72], z: [0, -1, 0], x: [1, 0, 0])
+}

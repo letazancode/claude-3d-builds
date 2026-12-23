@@ -1,0 +1,14 @@
+partdown 2
+part "Stereo camera head" {
+  material "6061-T6"
+  color "#f4f1ea"
+  made by machine then coat
+  mass 3000 g
+  param width: length = 340 in 260..400 "Head width"
+  // Flat wide housing, looks forward
+  sketch plan on xy { outline = rect(96, width, corner: 16) }
+  housing = extrude(plan, 118)
+  bevel = chamfer(edges(housing.top, housing.sides), 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame face = place(origin: [48, 0, 58], z: [1, 0, 0], x: [0, 0, 1])
+}

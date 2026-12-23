@@ -1,0 +1,385 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "2.127",
+ "physics": 6,
+ "result": "simulated",
+ "floor": {
+  "material": "smooth_concrete"
+ },
+ "place": {
+  "sky": "studio",
+  "walls": {
+   "x": [
+    -4200,
+    4600
+   ],
+   "y": [
+    -6000,
+    2300
+   ],
+   "high": 3400,
+   "material": "plaster",
+   "color": "#4a6165"
+  }
+ },
+ "props": {
+  "art_1": {
+   "model": "picture",
+   "at": [
+    -2300,
+    2300,
+    1250
+   ],
+   "size": [
+    1.6,
+    1,
+    2.2
+   ],
+   "fixed": true
+  },
+  "art_2": {
+   "model": "picture",
+   "at": [
+    2500,
+    2300,
+    1250
+   ],
+   "size": [
+    1.6,
+    1,
+    2.2
+   ],
+   "fixed": true
+  },
+  "seat": {
+   "model": "bench",
+   "at": [
+    -3100,
+    900,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    90
+   ],
+   "fixed": true
+  },
+  "tree": {
+   "model": "fig_plant",
+   "at": [
+    -3500,
+    1750,
+    0
+   ],
+   "fixed": true
+  }
+ },
+ "design": {
+  "fixed": true,
+  "finish": {
+   "crest": "metal",
+   "bushes": "metal",
+   "follower": "metal",
+   "hub": "metal",
+   "gear": "metal",
+   "bearing": "metal",
+   "shaft": "metal",
+   "cradle": "matte"
+  }
+ },
+ "joints": {
+  "spin": {
+   "friction": "0.5 N·m",
+   "sound": "motor"
+  },
+  "lift0": {
+   "friction": "3 N"
+  },
+  "lift1": {
+   "friction": "3 N"
+  },
+  "lift2": {
+   "friction": "3 N"
+  },
+  "lift3": {
+   "friction": "3 N"
+  },
+  "lift4": {
+   "friction": "3 N"
+  },
+  "lift5": {
+   "friction": "3 N"
+  },
+  "lift6": {
+   "friction": "3 N"
+  },
+  "lift7": {
+   "friction": "3 N"
+  },
+  "lift8": {
+   "friction": "3 N"
+  },
+  "lift9": {
+   "friction": "3 N"
+  },
+  "lift10": {
+   "friction": "3 N"
+  },
+  "lift11": {
+   "friction": "3 N"
+  },
+  "lift12": {
+   "friction": "3 N"
+  },
+  "lift13": {
+   "friction": "3 N"
+  },
+  "lift14": {
+   "friction": "3 N"
+  },
+  "lift15": {
+   "friction": "3 N"
+  },
+  "lift16": {
+   "friction": "3 N"
+  },
+  "lift17": {
+   "friction": "3 N"
+  },
+  "lift18": {
+   "friction": "3 N"
+  },
+  "lift19": {
+   "friction": "3 N"
+  },
+  "lift20": {
+   "friction": "3 N"
+  },
+  "lift21": {
+   "friction": "3 N"
+  },
+  "lift22": {
+   "friction": "3 N"
+  },
+  "lift23": {
+   "friction": "3 N"
+  },
+  "lift24": {
+   "friction": "3 N"
+  },
+  "lift25": {
+   "friction": "3 N"
+  },
+  "lift26": {
+   "friction": "3 N"
+  },
+  "lift27": {
+   "friction": "3 N"
+  },
+  "lift28": {
+   "friction": "3 N"
+  },
+  "lift29": {
+   "friction": "3 N"
+  },
+  "lift30": {
+   "friction": "3 N"
+  },
+  "lift31": {
+   "friction": "3 N"
+  },
+  "lift32": {
+   "friction": "3 N"
+  },
+  "lift33": {
+   "friction": "3 N"
+  },
+  "lift34": {
+   "friction": "3 N"
+  },
+  "lift35": {
+   "friction": "3 N"
+  },
+  "lift36": {
+   "friction": "3 N"
+  },
+  "lift37": {
+   "friction": "3 N"
+  },
+  "lift38": {
+   "friction": "3 N"
+  },
+  "lift39": {
+   "friction": "3 N"
+  },
+  "lift40": {
+   "friction": "3 N"
+  },
+  "lift41": {
+   "friction": "3 N"
+  },
+  "lift42": {
+   "friction": "3 N"
+  },
+  "lift43": {
+   "friction": "3 N"
+  },
+  "lift44": {
+   "friction": "3 N"
+  },
+  "lift45": {
+   "friction": "3 N"
+  },
+  "lift46": {
+   "friction": "3 N"
+  },
+  "lift47": {
+   "friction": "3 N"
+  }
+ },
+ "camera": {
+  "from": [
+   24,
+   6
+  ],
+  "at": [
+   60,
+   0,
+   660
+  ],
+  "span": 3100
+ },
+ "electronics": {
+  "loop": {
+   "go": "smooth(run, 0.35)"
+  },
+  "outputs": [
+   {
+    "motor": "spin",
+    "speed": "60 * go",
+    "most": "40 N·m"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "Start the wave",
+   "seconds": 14,
+   "expect": [
+    "design stays upright"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "set": "run",
+     "to": 1,
+     "button": "Start the wave",
+     "restarts": true
+    },
+    {
+     "t": 1.6,
+     "for": 3.2,
+     "camera": {
+      "from": [
+       56,
+       5
+      ],
+      "at": [
+       160,
+       0,
+       820
+      ],
+      "span": 1900
+     }
+    },
+    {
+     "t": 4.8,
+     "for": 3.2,
+     "camera": {
+      "from": [
+       70,
+       9
+      ],
+      "at": [
+       260,
+       0,
+       1010
+      ],
+      "span": 1250
+     }
+    }
+   ]
+  },
+  {
+   "title": "Inside the wave",
+   "seconds": 14,
+   "dark": true,
+   "place": null,
+   "floor": null,
+   "props": {
+    "art_1": null,
+    "art_2": null,
+    "seat": null,
+    "tree": null
+   },
+   "expect": [
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     66,
+     5
+    ],
+    "at": [
+     560,
+     -70,
+     440
+    ],
+    "span": 620
+   },
+   "steps": [
+    {
+     "t": 0,
+     "set": "run",
+     "to": 1,
+     "button": "Go inside",
+     "restarts": true
+    },
+    {
+     "t": 0.5,
+     "for": 4.8,
+     "camera": {
+      "from": [
+       62,
+       7
+      ],
+      "at": [
+       -260,
+       -60,
+       450
+      ],
+      "span": 560
+     }
+    },
+    {
+     "t": 5.4,
+     "for": 2.6,
+     "camera": {
+      "from": [
+       36,
+       9
+      ],
+      "at": [
+       -60,
+       0,
+       940
+      ],
+      "span": 1500
+     }
+    }
+   ]
+  }
+ ]
+}

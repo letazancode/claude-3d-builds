@@ -1,0 +1,40 @@
+partdown 2
+part "Wheel" {
+  material "7075-T6"
+  color "#c8ccd1"
+  made by machine
+  mass 6000 g
+  param d: length = 430 in 380..460 "Diameter over cleats"
+  param width: length = 230 in 180..240 "Width"
+  param cleats: count = 28 in 18..36 "Cleats"
+  param inset: length = 45 in 40..60 "Gap to arm"
+  let tread = d / 2 - 13
+  // why: the spokes stop inside the tread, so they do not show through it
+  // Tread ring with straight cleats
+  sketch tread_plan on xy(inset + 8) {
+    skin = circle(r: tread)
+    bar = rect(20, 9, center: [tread + 3, 0])
+    outline = skin + spin(bar, count: cleats) - circle(r: tread - 6)
+  }
+  tread_ring = extrude(tread_plan, width - 16)
+  // Stiff rim at each edge
+  sketch rim_plan on xy(inset) { ring_shape = circle(r: tread + 5) - circle(r: tread - 14) }
+  rim_in = extrude(rim_plan, 12)
+  sketch rim_out_plan on xy(inset + width - 12) { ring_shape = circle(r: tread + 5) - circle(r: tread - 14) }
+  rim_out = extrude(rim_out_plan, 12)
+  // Curved spring spokes and hub
+  sketch spoke_plan on xy(inset + 122) {
+    spoke = stroke([48, 0], arc([sqrt((tread - 7) * (tread - 7) - 3600), 60], radius: 130, way: ccw), width: 13)
+    outline = (spin(spoke, count: 9) & circle(r: tread - 3)) + circle(r: 62) - circle(r: 21)
+  }
+  spokes = extrude(spoke_plan, 34)
+  // Hub cap plate
+  sketch cap_plan on xy(inset + 156) { cap = circle(d: 104) }
+  cap = extrude(cap_plan, 10)
+  cap_bevel = chamfer(edges(cap.top, cap.sides), 4)
+  // Hub bolts
+  sketch bolt_plan on cap.top { heads = repeat(ngon(6, across: 13), at: ring(center: [0, 0], d: 74, count: 6)) }
+  bolts = extrude(bolt_plan, 6)
+  frame cap_seat = place(origin: [0, 0, inset + 166], z: [0, 0, 1], x: [1, 0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

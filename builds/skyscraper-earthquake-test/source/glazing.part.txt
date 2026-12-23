@@ -1,0 +1,22 @@
+partdown 2
+// Clear facade box between the decks of one storey.
+part "Glazing" {
+  use storey = part("storey.part")
+  material "Polycarbonate" (density: 0.0012 g/mm3)
+  color "#4d93b8"
+  made by machine then glue
+  param sheet: length = 3 in 2..5 "Sheet thickness"
+  param inset: length = 14 in 12..30 "Set back from the edge"
+  let w = storey.wide - 2 * inset
+  let d = storey.deep - 2 * inset
+  // Closed ring of clear sheet, cut back at the corners to clear the columns
+  sketch ring_plan on xy(0.3) {
+    outer = rect(w, d)
+    corners = repeat(rect(40, 40), at: grid(center: [0, 0], count: [2, 2], step: [w, d]))
+    skin = outer - corners
+    inner = offset(skin, -sheet)
+    ring = skin - inner
+  }
+  ring = extrude(ring_plan, storey.pitch - storey.gap - 2 * storey.deck - 0.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

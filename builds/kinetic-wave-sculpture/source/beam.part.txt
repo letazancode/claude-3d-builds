@@ -1,0 +1,20 @@
+partdown 2
+part "Guide beam" {
+  material "Walnut" (density: 0.00064 g/mm3)
+  color "#7f5434"
+  made by saw then drill
+  param count: count = 48 in 8..60 "Stations"
+  param pitch: length = 50 in 46..70 "Station spacing"
+  param length: length = 2496 in 500..3500 "Length"
+  param width: length = 44 in 36..60 "Width"
+  param high: length = 54 in 40..80 "Height"
+  param rod: length = 12 in 8..16 "Rod size"
+
+  // Straight hardwood beam
+  sketch section on yz { outline = rect(width, high, center: [0, high / 2], corner: 3) }
+  beam = extrude(section, length, both: true)
+  // One clear bore for each rod
+  bores = hole(beam.top, at: row(from: [-(count - 1) * pitch / 2, 0], to: [(count - 1) * pitch / 2, 0], count: count), d: rod + 6)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck = place(origin: [0, 0, high], z: [0, 0, 1], x: [1, 0, 0])
+}

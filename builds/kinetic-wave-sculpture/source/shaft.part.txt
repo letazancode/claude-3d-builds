@@ -1,0 +1,66 @@
+partdown 2
+part "Camshaft" {
+  material "304 stainless"
+  color "#c9cdd0"
+  made by turn
+  param count: count = 48 in 8..60 "Stations"
+  param pitch: length = 50 in 46..70 "Station spacing"
+  param d: length = 30 in 20..40 "Shaft size"
+  param tail: length = 1318 in 1200..1700 "Reach on the motor side"
+
+  // Straight ground shaft
+  sketch rod_plan on xy(-1282) { outline = circle(d: d) }
+  rod = extrude(rod_plan, 1282 + tail)
+  tips = chamfer(edges(rod.start + rod.end, rod.sides), 2)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame gear_seat = place(origin: [0, 0, tail - 22], z: [0, 0, 1], x: [1, 0, 0])
+  // One seat for each cam
+  frame s0 = place(origin: [0, 0, (0 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s1 = place(origin: [0, 0, (1 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s2 = place(origin: [0, 0, (2 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s3 = place(origin: [0, 0, (3 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s4 = place(origin: [0, 0, (4 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s5 = place(origin: [0, 0, (5 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s6 = place(origin: [0, 0, (6 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s7 = place(origin: [0, 0, (7 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s8 = place(origin: [0, 0, (8 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s9 = place(origin: [0, 0, (9 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s10 = place(origin: [0, 0, (10 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s11 = place(origin: [0, 0, (11 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s12 = place(origin: [0, 0, (12 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s13 = place(origin: [0, 0, (13 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s14 = place(origin: [0, 0, (14 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s15 = place(origin: [0, 0, (15 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s16 = place(origin: [0, 0, (16 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s17 = place(origin: [0, 0, (17 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s18 = place(origin: [0, 0, (18 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s19 = place(origin: [0, 0, (19 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s20 = place(origin: [0, 0, (20 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s21 = place(origin: [0, 0, (21 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s22 = place(origin: [0, 0, (22 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s23 = place(origin: [0, 0, (23 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s24 = place(origin: [0, 0, (24 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s25 = place(origin: [0, 0, (25 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s26 = place(origin: [0, 0, (26 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s27 = place(origin: [0, 0, (27 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s28 = place(origin: [0, 0, (28 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s29 = place(origin: [0, 0, (29 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s30 = place(origin: [0, 0, (30 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s31 = place(origin: [0, 0, (31 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s32 = place(origin: [0, 0, (32 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s33 = place(origin: [0, 0, (33 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s34 = place(origin: [0, 0, (34 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s35 = place(origin: [0, 0, (35 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s36 = place(origin: [0, 0, (36 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s37 = place(origin: [0, 0, (37 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s38 = place(origin: [0, 0, (38 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s39 = place(origin: [0, 0, (39 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s40 = place(origin: [0, 0, (40 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s41 = place(origin: [0, 0, (41 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s42 = place(origin: [0, 0, (42 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s43 = place(origin: [0, 0, (43 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s44 = place(origin: [0, 0, (44 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s45 = place(origin: [0, 0, (45 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s46 = place(origin: [0, 0, (46 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame s47 = place(origin: [0, 0, (47 - (count - 1) / 2) * pitch], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,41 @@
+partdown 2
+part "Rocker arm" {
+  material "Titanium" (density: 0.00443 g/mm3)
+  color "#a3a9b0"
+  made by bend then machine then weld
+  mass 13000 g
+  param tube_d: length = 60 in 45..70 "Tube size"
+  param pivot_z: length = 560 in 520..620 "Body pivot height"
+  param front_x: length = 880 in 800..950 "Front axle ahead of pivot"
+  param bogie_x: length = 440 in 380..500 "Bogie pivot behind pivot"
+  param bogie_z: length = 400 in 360..460 "Bogie pivot height"
+  param axle_z: length = 215 in 180..240 "Axle height"
+  param pin_z: length = 890 in 860..930 "Balance pin height"
+  let y = 510
+  // Main tube, front axle to body pivot to bogie pivot
+  front_tube = tube(along: [[front_x, y, axle_z], [front_x - 70, y, 480], [0, y, pivot_z]], d: tube_d, bend: 70)
+  rear_tube = tube(along: [[0, y, pivot_z], [-bogie_x, y, bogie_z]], d: tube_d)
+  // Post up to the balance bar
+  post = tube(along: [[0, y, pivot_z], [0, y, pin_z - 45]], d: 44)
+  pin = tube(along: [[0, y, pin_z - 60], [0, y, pin_z + 25]], d: 24)
+  // Body pivot boss
+  // why: the boss and its cap end at 541, so that the bogie beam (from 549) swings past them
+  sketch hub_plan on xz(-541) { disc = circle(d: 150, center: [0, pivot_z]) }
+  hub = extrude(hub_plan, 66)
+  // Bogie pivot boss
+  sketch knuckle_plan on xz(-543) { disc = circle(d: 110, center: [-bogie_x, bogie_z]) }
+  knuckle = extrude(knuckle_plan, 66)
+  // Front motor mount
+  sketch mount_plan on xz(-600) { disc = circle(d: 124, center: [front_x, axle_z]) }
+  mount = extrude(mount_plan, 122)
+  // Bevels on the bosses
+  bevels = chamfer(edges(hub.end, hub.sides) + edges(hub.start, hub.sides) + edges(mount.end, mount.sides), 5)
+  // Pocket that takes the cap flush
+  cap_pocket = hole(hub.start, at: [0, pivot_z], d: 73, depth: 9)
+  // Bolt circles
+  hub_bolts = hole(hub.start, at: ring(center: [0, pivot_z], d: 118, count: 10), d: 11, depth: 7)
+  frame body_pivot = place(origin: [0, 475, pivot_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame bogie_pivot = place(origin: [-bogie_x, 545, bogie_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame axle = place(origin: [front_x, 600, axle_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame cap_seat = place(origin: [0, 532, pivot_z], z: [0, 1, 0], x: [1, 0, 0])
+}

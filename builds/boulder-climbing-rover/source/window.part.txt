@@ -1,0 +1,11 @@
+partdown 2
+part "Camera window" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#8fc1e6"
+  bought
+  param size: length = 56 in 20..70 "Window size"
+  // Flat square window
+  sketch plan on xy { outline = rect(size, size, corner: size * 0.16) }
+  pane = extrude(plan, 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

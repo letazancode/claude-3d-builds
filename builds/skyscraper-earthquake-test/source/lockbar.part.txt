@@ -1,0 +1,19 @@
+partdown 2
+// Red bar that locks the weight to two columns. The other tower carries the same bar, parked behind.
+part "Lock bar" {
+  material "1018 steel"
+  color "#d8322a"
+  made by laser then weld then coat
+  param span: length = 212 in 200..260 "Bar length"
+  // Flat bar with round ends
+  sketch bar_plan on xz { bar = slot(from: [-span / 2 + 11, 0], to: [span / 2 - 11, 0], width: 24) }
+  bar = extrude(bar_plan, 7)
+  // Spacer that is bolted to the ball
+  sketch spacer_plan on xz { spacer = circle(d: 26) }
+  spacer = extrude(spacer_plan, 40, down: true)
+  // Three bolt heads
+  sketch bolt_plan on bar.front { bolts = repeat(ngon(6, across: 13), at: [[-span / 2 + 9, 0], [0, 0], [span / 2 - 9, 0]]) }
+  bolts = extrude(bolt_plan, 5)
+  color bolts "#c9ced3"
+  frame mount = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

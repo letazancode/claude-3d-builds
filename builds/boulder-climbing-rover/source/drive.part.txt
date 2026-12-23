@@ -1,0 +1,21 @@
+partdown 2
+part "Wheel motor" {
+  material "7075-T6"
+  color "#5d646c"
+  bought
+  mass 5000 g
+  param d: length = 112 in 90..140 "Motor size"
+  let torque_limit = 150000 Nmm
+  let speed_limit = 160 deg/s
+  // Mounting flange
+  sketch flange_plan on xy { disc = circle(d: 124) }
+  flange = extrude(flange_plan, 10)
+  // Motor case with cooling rings
+  sketch case_plan on xz { half = polygon([[0, 10], [d / 2, 10], [d / 2, 40], [d / 2 - 6, 40], [d / 2 - 6, 48], [d / 2, 48], [d / 2, 60], [d / 2 - 6, 60], [d / 2 - 6, 68], [d / 2, 68], [d / 2, 104], [d / 2 - 14, 118], [30, 118], [30, 150], [20, 150], [20, 178], [0, 178]]) }
+  case = revolve(case_plan, axis: y)
+  // Flange bolts
+  sketch bolt_plan on flange.top { heads = repeat(ngon(6, across: 9), at: ring(center: [0, 0], d: 117, count: 8)) & circle(d: 124) }
+  bolts = extrude(bolt_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame output = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

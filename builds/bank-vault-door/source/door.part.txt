@@ -1,0 +1,65 @@
+partdown 2
+part "Plug door" {
+  material "304 stainless"
+  color "#c3c8cc"
+  made by forge then machine then drill
+
+  param door_r: length = 1050 "Door radius"
+  param thick: length = 450 in 400..500 "Door thickness"
+  param bolt_y: length = 165 "Depth of the bolts"
+  param guide_d: length = 87 in 85..92 "Bolt guide bore"
+  param bolt_count: count = 24 "Number of bolts"
+  param bolt_tip: length = 1110 "Bolt tip radius when locked"
+  param idler_r: length = 324 "Idler gear centers"
+  param hinge_x: length = 1250 "Hinge line to door center"
+  param hinge_y: length = 160 "Hinge line in front of the door"
+
+  // Stepped plug rim, hollow in the middle for the mechanism
+  sketch rim_half on xy {
+    outline = polygon([[915, 0], [door_r - 8, 0], [door_r, 8], [door_r, 70], [1005, 70], [975, 300], [950, 300], [940, 370], [915, 370], [900, thick - 8], [892, thick], [860, thick], [860, 372], [820, 372], [820, 285], [895, 285], [895, 42], [915, 42]])
+  }
+  rim = revolve(rim_half, axis: y)
+
+  // Rear spider with six arms that carries the gears and the shaft
+  sketch spider_plan on xz(-345) {
+    arms = circle(r: 170) + spin(rect(850, 116, center: [425, 0]), count: 6, step: 60 deg)
+    turned = turn(arms, 30 deg) + repeat(circle(d: 170), at: ring(center: [0, 0], d: 2 * idler_r, count: 3, start: 90 deg)) - circle(d: 104)
+  }
+  spider = extrude(spider_plan, 60)
+
+  // Fixed studs that the three idler gears turn on
+  sketch idler_stud_plan on xz(-285) { idler_studs = repeat(circle(d: 80), at: ring(center: [0, 0], d: 2 * idler_r, count: 3, start: 90 deg)) }
+  idler_studs = extrude(idler_stud_plan, 67)
+
+  // Pillars from the spider to the front bridge
+  sketch pillar_plan on xz(-285) { pillars = repeat(circle(d: 84), at: ring(center: [0, 0], d: 860, count: 3, start: 30 deg)) }
+  pillars = extrude(pillar_plan, 193)
+
+  // Studs for the rollers that hold the cam ring in the middle
+  sketch roller_stud_plan on xz(-285) { roller_studs = repeat(circle(d: 30), at: ring(center: [0, 0], d: 1694, count: 8, start: 15 deg)) }
+  roller_studs = extrude(roller_stud_plan, 68)
+
+  // One radial guide bore for each bolt
+  frame guide_seat = place(origin: [1010 * cos(7.5 deg), bolt_y, 1010 * sin(7.5 deg)], z: [cos(7.5 deg), 0, sin(7.5 deg)], x: [0, 1, 0])
+  sketch guide_plan on guide_seat { guide = circle(d: guide_d) }
+  guide = cut(guide_plan, depth: 130)
+  guides = spin(guide, count: bolt_count, about: y)
+
+  // Cap screws round the front rim
+  sketch screw_plan on xz(-2) { screws = repeat(circle(d: 40) - ngon(6, across: 19), at: ring(center: [0, 0], d: 1964, count: 48, start: 3.75 deg)) - rect(160, 200, center: [982, 0]) - polygon([[0, 0], [-1300, 1060], [-1300, -1060]]) }
+  screws = extrude(screw_plan, 16)
+
+  frame hinge_line = place(origin: [-hinge_x, -hinge_y, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame front_trim_seat = place(origin: [0, 16, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame inner_glass_seat = place(origin: [0, 373, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame inner_trim_seat = place(origin: [0, 398, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame dial_seat = place(origin: [982, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame bush_rear = place(origin: [0, 345, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame bush_front = place(origin: [0, 90, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame idler_ends = spin(place(origin: [0, 218, idler_r], z: [0, -1, 0], x: [0, 0, 1]), count: 3, about: y)
+  frame inner_face = place(origin: [0, thick, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame idler_pins = spin(place(origin: [0, 242, idler_r], z: [0, -1, 0], x: [0, 0, 1]), count: 3, about: y)
+  frame bolt_seats = spin(place(origin: [bolt_tip * cos(7.5 deg), bolt_y, bolt_tip * sin(7.5 deg)], z: [cos(7.5 deg), 0, sin(7.5 deg)], x: [0, -1, 0]), count: bolt_count, about: y)
+  frame roller_pins = spin(place(origin: [847 * cos(15 deg), 242, 847 * sin(15 deg)], z: [0, -1, 0], x: [1, 0, 0]), count: 8, about: y)
+}

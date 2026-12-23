@@ -1,0 +1,19 @@
+partdown 2
+part "Hip crank" {
+  material "PLA"
+  color "#d9482b"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param throw: length = 7 in 4..8 "Throw"
+  // The disc locks onto the shaft.
+  sketch plan on xy { disc = circle(d: 24) - ngon(6, across: 7.2) }
+  disc = extrude(plan, 3.4)
+  // The off-center pin carries the leg round.
+  sketch pin_plan on xy(3.4) { pin = circle(d: 7, center: [0, -throw]) }
+  pin = extrude(pin_plan, 8.8)
+  sketch stub_plan on xy(12) { stub = circle(d: 4, center: [0, -throw]) }
+  stub = extrude(stub_plan, 3.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_end = place(origin: [0, -throw, 12.4], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_axis = place(origin: [0, -throw, 3.8], z: [0, 0, 1], x: [1, 0, 0])
+}

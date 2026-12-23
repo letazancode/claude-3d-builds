@@ -1,0 +1,20 @@
+partdown 2
+// Small control box with a red stop button and a green lamp.
+part "Control box" {
+  material "Cast aluminium" (density: 0.0027 g/mm3)
+  mass 1400 g
+  color "#e9b52c"
+  bought
+  sketch box_plan on xz { box = rect(90, 130, corner: 8) }
+  box = extrude(box_plan, 44)
+  rim = chamfer(edges(box.end, box.sides), 3)
+  // Stop button
+  sketch stop_plan on xz(43) { stop = circle(d: 44, center: [0, 22]) }
+  stop = extrude(stop_plan, 16)
+  // Lamp
+  sketch lamp_plan on xz(43) { lamp = circle(d: 18, center: [0, -32]) }
+  lamp = extrude(lamp_plan, 6)
+  color stop "#d8322a"
+  color lamp "#3fbf6a"
+  frame back = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

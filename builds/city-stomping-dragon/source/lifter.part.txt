@@ -1,0 +1,31 @@
+partdown 2
+part "Wing lifter" {
+  material "PLA"
+  color "#d9482b"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param axle_z: length = 62 "Height of the crank shaft"
+  param throw: length = 6 "Throw"
+  // The wide window lets the red disc push only up and down.
+  sketch plan on yz(-2.4) {
+    frame_shape = rect(46, 34.8, center: [0, axle_z], corner: 9)
+    stem = rect(12, 44, center: [0, axle_z + 36])
+    window = slot(from: [-throw - 0.4, axle_z], to: [throw + 0.4, axle_z], width: 26.5)
+    outline = frame_shape + stem - window
+  }
+  plate = extrude(plan, 4.8)
+  // The crosshead carries one pin for each wing.
+  sketch head_plan on xz(6) { head = rect(15, 5, center: [0, 116.5], corner: 1) }
+  head = extrude(head_plan, 12, down: true)
+  sketch web_plan on xz(1.5) { web = rect(15, 15, center: [0, 122.5], corner: 3) }
+  web = extrude(web_plan, 3, down: true)
+  sketch left_plan on xz(0) { pin = circle(d: 4, center: [4.5, 126]) }
+  left_pin = extrude(left_plan, 8, down: true)
+  sketch right_plan on xz(0) { pin = circle(d: 4, center: [-4.5, 126]) }
+  right_pin = extrude(right_plan, 8)
+  frame seat = place(origin: [0, 0, 92], z: [0, 0, 1], x: [1, 0, 0])
+  frame window_axis = place(origin: [0, 0, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_l = place(origin: [4.5, 0, 126], z: [0, -1, 0], x: [1, 0, 0])
+  frame pin_r = place(origin: [-4.5, 0, 126], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(origin: [-2.4, 0, 62], z: [-1, 0, 0], x: [0, 1, 0])
+}

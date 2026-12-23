@@ -1,0 +1,17 @@
+partdown 2
+part "Shaft" {
+  material "PETG"
+  color "#6f7680"
+  made by print(walls: 4, infill: 100)
+  or made by machine, material "360 brass"
+  param reach_left: length = 28.8 "Length to the left"
+  param reach_right: length = 28.8 "Length to the right"
+  // A hexagon turns in round holes and locks whatever is pushed onto it.
+  sketch plan on xy(-reach_right) { hex = ngon(6, across: 7) }
+  bar = extrude(plan, reach_left + reach_right)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_down = place(origin: [0, 0, 25.4], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_up = place(origin: [0, 0, 25.4], z: [0, 0, 1], x: [-1, 0, 0])
+  frame right_down = place(origin: [0, 0, -25.4], z: [0, 0, -1], x: [-1, 0, 0])
+  frame right_up = place(origin: [0, 0, -25.4], z: [0, 0, -1], x: [1, 0, 0])
+}

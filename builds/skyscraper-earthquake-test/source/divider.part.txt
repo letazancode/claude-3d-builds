@@ -1,0 +1,23 @@
+partdown 2
+// Safety divider between the towers: two steel posts and a clear sheet. It keeps the debris of one tower off the other.
+part "Safety divider" {
+  use base = part("base.part")
+  use table = part("table.part")
+  material "1018 steel"
+  color "#9aa5af"
+  made by saw then weld then coat
+  param top_z: length = 1560 in 900..1900 "Divider height"
+  param post: length = 26 in 20..40 "Post width"
+  let post_y = table.width / 2 + 24
+  let start_z = base.top_z - 54
+  // Front and back posts
+  sketch post_plan on xy(start_z) { posts = repeat(rect(post, 26, corner: 3), at: [[0, -post_y], [0, post_y]]) }
+  posts = extrude(post_plan, top_z - start_z)
+  // Brackets to the upper frame ring
+  sketch bracket_plan on xy(start_z) { brackets = repeat(rect(60, post_y - 200, corner: 2), at: [[0, -(post_y + 200) / 2], [0, (post_y + 200) / 2]]) }
+  brackets = extrude(bracket_plan, 48)
+  // Top and lower cross bars
+  sketch bar_plan on yz { bars = repeat(rect(2 * post_y, 22), at: [[0, top_z - 11], [0, 411]]) }
+  bars = extrude(bar_plan, 14, both: true)
+  frame origin_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

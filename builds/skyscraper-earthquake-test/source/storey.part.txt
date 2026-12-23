@@ -1,0 +1,56 @@
+partdown 2
+// One storey of a tower: a rigid cassette of two deck plates, corner columns and facade fins.
+// The origin is on the hinge axis below the storey. The same file makes the hinged and the breakaway storeys.
+part "Storey" {
+  material "6061-T6"
+  color "#e4e8ec"
+  made by machine then weld then coat
+  param wide: length = 240 in 220..300 "Width"
+  param deep: length = 224 in 180..260 "Depth"
+  param pitch: length = 115 in 100..130 "Storey height"
+  param gap: length = 12 in 10..16 "Gap between storeys"
+  param deck: length = 9 in 6..12 "Deck thickness"
+  param bevel: length = 26 in 10..40 "Corner bevel"
+  param pad_x: length = 36 in 30..100 "Pad distance from the middle"
+  param pad_low: length = 2 in -14..3 "Lower end of the pads"
+  param stand: length = 14 in 8..16 "Magnet and steel plate height"
+  param pivot_reach: length = 6 in 1..6 "Hinge boss depth"
+  let hw = wide / 2
+  let hd = deep / 2
+  let plate = [[-hw + bevel, -hd], [hw - bevel, -hd], [hw, -hd + bevel], [hw, hd - bevel], [hw - bevel, hd], [-hw + bevel, hd], [-hw, hd - bevel], [-hw, -hd + bevel]]
+  // Lower deck plate
+  sketch lower_plan on xy(gap / 2) { outline = polygon(plate) }
+  lower_deck = extrude(lower_plan, deck)
+  // Four round columns and slim facade fins between the decks
+  sketch frame_plan on xy(gap / 2 + deck / 2) {
+    posts = repeat(circle(d: 16), at: grid(center: [0, 0], count: [2, 2], step: [wide - 40, deep - 40]))
+    fins_front = repeat(rect(5, 9), at: grid(center: [0, 0], count: [5, 2], step: [34, deep - 14]))
+    fins_side = repeat(rect(9, 5), at: grid(center: [0, 0], count: [2, 4], step: [wide - 14, 38]))
+  }
+  frame_bars = extrude(frame_plan, pitch - gap - deck)
+  // Upper deck plate
+  sketch upper_plan on xy(pitch - gap / 2 - deck) { outline = polygon(plate) }
+  upper_deck = extrude(upper_plan, deck)
+  // Four round cups under the deck, for disc springs or for breakaway magnets
+  sketch pad_plan on xy(pad_low) { pads = repeat(circle(d: 38), at: grid(center: [0, 0], count: [2, 2], step: [2 * pad_x, 150])) }
+  pads = extrude(pad_plan, gap / 2 + 1 - pad_low)
+  // Hinge boss on the front and the back edge, round the hinge axis
+  sketch boss_plan on xz(hd - 4) { boss = rect(22, gap / 2 + deck, center: [0, (gap / 2 + deck) / 2]) }
+  boss = extrude(boss_plan, 4 + pivot_reach)
+  sketch disc_plan on xz(hd + 0.8) { disc = circle(d: 22) }
+  disc = extrude(disc_plan, pivot_reach - 0.8)
+  boss_back = mirror(boss + disc, across: xz)
+  color pads.sides "#e8702a"
+  color boss + disc "#e8702a"
+  color boss_back "#e8702a"
+  frame low = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame up = place(origin: [0, 0, pitch], z: [0, -1, 0], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, pad_low - stand], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, pitch - gap / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_1 = place(origin: [-pad_x, -75, pad_low], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_2 = place(origin: [pad_x, -75, pad_low], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_3 = place(origin: [-pad_x, 75, pad_low], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_4 = place(origin: [pad_x, 75, pad_low], z: [0, 0, 1], x: [1, 0, 0])
+  frame cups = place(origin: [0, 0, pad_low], z: [0, 0, 1], x: [1, 0, 0])
+  frame inside = place(origin: [0, 0, gap / 2 + deck], z: [0, 0, 1], x: [1, 0, 0])
+}

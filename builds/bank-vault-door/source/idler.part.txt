@@ -1,0 +1,18 @@
+partdown 2
+part "Idler gear" {
+  material "304 stainless"
+  color "#9aa3a9"
+  made by machine
+
+  param teeth: count = 63 "Teeth"
+  param gear_module: length = 8 "Gear module"
+
+  // Big spoked gear between the sun gear and the cam ring
+  sketch plan on xy(-20) {
+    blank = gear(teeth, module: gear_module, turn: 180 deg - 180 deg / teeth, backlash: 0.3)
+    windows = spin(circle(d: 104, center: [150, 0]), count: 6)
+    outline = blank - windows - circle(d: 81)
+  }
+  gear = extrude(plan, 40)
+  frame bore = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

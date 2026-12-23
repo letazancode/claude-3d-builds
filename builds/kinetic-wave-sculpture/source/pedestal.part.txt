@@ -1,0 +1,24 @@
+partdown 2
+part "Middle bearing" {
+  material "6061-T6"
+  color "#efe8da"
+  made by waterjet then coat
+  param shaft_z: length = 220 in 200..300 "Shaft above the plinth"
+  param thick: length = 12 in 8..16 "Thickness"
+  param bore: length = 30 in 20..40 "Shaft size"
+
+  // Slim post with a round eye for the shaft
+  sketch post_plan on yz {
+    post = polygon([[-44, 0], [44, 0], [20, shaft_z], [-20, shaft_z]])
+    eye = circle(d: 74, center: [0, shaft_z])
+    outline = post + eye - circle(d: bore + 0.4, center: [0, shaft_z])
+  }
+  post = extrude(post_plan, thick, both: true)
+  // Foot plate
+  sketch foot_plan on xy { outline = rect(26, 130, corner: 3) }
+  foot = extrude(foot_plan, 8)
+  // Two bolts
+  sketch bolt_plan on xy(7) { heads = repeat(ngon(6, across: 13), at: row(from: [0, -54], to: [0, 54], count: 2)) }
+  bolts = extrude(bolt_plan, 9)
+  frame foot_mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

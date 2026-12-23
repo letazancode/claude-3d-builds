@@ -1,0 +1,14 @@
+partdown 2
+// Clear sheet of the safety divider.
+part "Clear sheet" {
+  use divider = part("divider.part")
+  use table = part("table.part")
+  material "Polycarbonate" (density: 0.0012 g/mm3)
+  color "#bcd3dd"
+  made by saw
+  param thick: length = 8 in 5..15 "Sheet thickness"
+  let w = table.width + 20
+  sketch sheet_plan on yz { sheet = rect(w, divider.top_z - 22 - 424, center: [0, (divider.top_z - 22 + 424) / 2]) }
+  sheet = extrude(sheet_plan, thick, both: true)
+  frame origin_frame = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

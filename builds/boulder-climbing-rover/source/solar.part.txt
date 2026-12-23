@@ -1,0 +1,15 @@
+partdown 2
+part "Solar array" {
+  material "Carbon panel" (density: 0.0015 g/mm3)
+  color "#c9ced4"
+  made by layup then glue
+  mass 4000 g
+  param cell: length = 66 in 50..90 "Cell size"
+  // Panel outline, narrow in the middle to clear the balance bar
+  let outer = formula(is: polygon([[85, -30], [150, -432], [395, -432], [395, 432], [150, 432], [85, 30]]))
+  sketch plan on xy { outline = outer() }
+  sheet = extrude(plan, 8)
+  // why: another part reads this size, the cells are a part of their own so that they have their own colour
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cells_seat = place(origin: [0, 0, 8], z: [0, 0, 1], x: [1, 0, 0])
+}

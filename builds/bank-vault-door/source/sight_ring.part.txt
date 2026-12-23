@@ -1,0 +1,12 @@
+partdown 2
+part "Sight ring" {
+  material "360 brass"
+  color "#c9a14a"
+  made by waterjet then machine
+  param axis_height: length = 1160 "Door center above the floor"
+  // Brass ring with one round port over each bolt tip
+  sketch plan on xz(20) { ring = circle(r: 1116) - circle(r: 1064) - repeat(circle(d: 38), at: ring(center: [0, 0], d: 2176, count: 24, start: 7.5 deg)) }
+  ring = extrude(plan, 8)
+  rims = chamfer(edges(ring.end), 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

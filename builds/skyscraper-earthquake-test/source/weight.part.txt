@@ -1,0 +1,30 @@
+partdown 2
+// The heavy weight: a polished brass ball on two rods that hang from a shaft.
+part "Weight" {
+  material "360 brass"
+  color "#d9a63a"
+  made by turn then braze then grind
+  param length: length = 212 in 120..240 "Pivot to ball centre"
+  param ball_d: length = 112 in 90..130 "Ball diameter"
+  param wall: length = 16 in 4..24 "Ball wall"
+  let r = ball_d / 2
+  let ri = r - wall
+  // Shaft that turns in the two bearing blocks
+  sketch shaft_plan on xz(-60) { shaft = circle(d: 12) }
+  shaft = extrude(shaft_plan, 145)
+  // Hub on the shaft
+  sketch hub_plan on xz(-30) { hub = circle(d: 26) }
+  hub = extrude(hub_plan, 60)
+  // Two hanger rods
+  sketch rod_plan on xy(-length + r - 8) { rods = repeat(circle(d: 8), at: [[0, -20], [0, 20]]) }
+  rods = extrude(rod_plan, length - r + 8)
+  // Hollow ball
+  sketch ball_plan on xz { half = path([0, -length - r], arc([0, -length + r], center: [0, -length], way: ccw)) }
+  ball = revolve(ball_plan, axis: y)
+  // Two threaded bosses for the lock bar
+  sketch boss_plan on xz(-60) { boss = circle(d: 26, center: [0, -length]) }
+  boss = extrude(boss_plan, 120)
+  sketch core_plan on xz { half = path([0, -length - ri], arc([0, -length + ri], center: [0, -length], way: ccw)) }
+  core = cut(core_plan, axis: y)
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Motor cradle" {
+  material "6061-T6"
+  color "#efe8da"
+  made by waterjet then coat
+  param shaft_z: length = 70 in 60..120 "Motor height"
+  param d: length = 88 in 60..110 "Motor size"
+
+  // Two side cheeks and a floor that hold the gearbox
+  sketch cradle_plan on yz { outline = rect(d + 28, shaft_z + 12, center: [0, (shaft_z + 12) / 2], corner: 4) - rect(d + 0.4, 200, center: [0, shaft_z - d / 2 - 0.2 + 100]) }
+  cradle = extrude(cradle_plan, 40, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

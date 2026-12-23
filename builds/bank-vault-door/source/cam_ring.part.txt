@@ -1,0 +1,25 @@
+partdown 2
+part "Cam ring" {
+  material "360 brass"
+  color "#c9a14a"
+  made by waterjet then machine
+
+  param pin_r: length = 780 "Pin radius when locked"
+  param travel: length = 140 in 120..145 "Bolt travel"
+  param swing: angle = 45 in 40..50 "Ring turn from locked to open"
+  param slot_w: length = 23 in 22.5..25 "Slot width"
+  param gear_teeth: count = 144 "Ring gear teeth"
+  param gear_module: length = 8 "Gear module"
+  let start_r = pin_r + travel * 0.04
+  let start_a = 7.5 deg - swing * 0.04
+  let spiral = plot(t, from: 0.11, to: 1.04, count: 8, at: [(pin_r - travel * t) * cos(7.5 deg + swing * t), (pin_r - travel * t) * sin(7.5 deg + swing * t)])
+
+  // Flat ring with a gear inside and 24 spiral slots
+  sketch plan on xz(-262) {
+    slot_line = stroke([start_r * cos(start_a), start_r * sin(start_a)], spline(spiral), width: slot_w)
+    outline = circle(r: 814.5) - gear(gear_teeth, module: gear_module, inside: true) - spin(slot_line, count: 24)
+  }
+  plate = extrude(plan, 40)
+
+  frame axis = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

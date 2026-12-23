@@ -1,0 +1,23 @@
+partdown 2
+part "Hinge bearing" {
+  material "1018 steel"
+  color "#e3e7ea"
+  bought
+
+  param high: length = 33 "Gap that the bearing fills"
+  param outer: length = 232 "Outer diameter"
+  param inner: length = 131 "Pin bore"
+
+  // Lower and upper races
+  sketch low_plan on xy { race = circle(d: outer) - circle(d: inner) }
+  low_race = extrude(low_plan, 8)
+  sketch top_plan on xy(high - 8) { race = circle(d: outer) - circle(d: inner) }
+  top_race = extrude(top_plan, 8)
+
+  // Brass cage with rollers that show from the side
+  sketch cage_plan on xy(7) { cage = circle(d: 176) - circle(d: 140) + spin(slot(from: [84, 0], to: [106, 0], width: 17), count: 20) }
+  cage = extrude(cage_plan, high - 14)
+  color cage "#c9a14a"
+
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

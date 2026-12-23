@@ -1,0 +1,27 @@
+partdown 2
+part "Jaw" {
+  material "PLA"
+  color "#f0e2c4"
+  made by print(walls: 4, infill: 30, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  // The lower jaw, with a tongue ridge and teeth.
+  figure = sculpt([
+    limb([[0, -110, 154], [0, -124, 154.5], [0, -138, 156]], d: [[27, 16, 13], [22, 18, 10], [15, 10, 8]]),
+    limb([[9.5, -112, 156], [9.5, -113, 160.8]], d: [5, 1.8], pair: true, blend: 1),
+    limb([[8, -122, 156], [8, -123, 160.8]], d: [5, 1.8], pair: true, blend: 1),
+    limb([[5.5, -134, 156], [5.5, -136, 160.4]], d: [5.5, 1.8], pair: true, blend: 1),
+    limb([[0, -108, 159], [0, -122, 160]], d: [[9, 10, 5], [6, 6, 3]], blend: 2)
+  ], blend: 4, detail: 0.6)
+  // The hub and a forked lever, which the rod pushes.
+  sketch hub_plan on yz(-7) {
+    hub = circle(d: 10, center: [-92, 160])
+    neck = polygon([[-93, 155.2], [-90, 164], [-112, 159], [-112, 150]], corner: 1)
+    lever = slot(from: [-92, 160], to: [-80.7, 156], width: 7.5)
+    outline = hub + neck + lever - circle(d: 3.4, center: [-92, 160]) - circle(d: 2.95, center: [-80.7, 156])
+  }
+  hub = extrude(hub_plan, 14)
+  sketch fork_plan on yz(3) { gap = rect(15, 26, center: [-79.5, 156]) }
+  fork = cut(fork_plan, depth: 6)
+  frame hinge = place(origin: [0, -92, 160], z: [1, 0, 0], x: [0, 1, 0])
+  frame lever_pin = place(origin: [0, -80.7, 156], z: [1, 0, 0], x: [0, 1, 0])
+}

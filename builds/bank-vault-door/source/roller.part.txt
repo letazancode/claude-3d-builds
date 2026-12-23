@@ -1,0 +1,14 @@
+partdown 2
+part "Guide roller" {
+  material "1018 steel"
+  color "#d9dde0"
+  made by turn
+  param d: length = 64 "Rolling diameter"
+  // Flanged roller that keeps the cam ring in the middle
+  sketch half on xy { half = polygon([[15.3, -27], [40, -27], [40, -21], [d / 2, -21], [d / 2, 21], [40, 21], [40, 27], [15.3, 27]]) }
+  roller = revolve(half, axis: y)
+  // Three holes make the turning easy to see
+  sketch hole_plan on xz(30) { holes = spin(circle(d: 9, center: [24, 0]), count: 3) }
+  holes = cut(hole_plan)
+  frame bore = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Pin" {
+  material "304 stainless"
+  color "#c3c8ce"
+  bought
+  designation "Steel rod 3 mm x {length}"
+  param length: length = 30 "Length"
+  sketch plan on xy(-length / 2) { rod = circle(d: 3) }
+  rod = extrude(plan, length)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

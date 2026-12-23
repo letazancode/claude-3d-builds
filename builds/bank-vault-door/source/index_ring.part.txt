@@ -1,0 +1,16 @@
+partdown 2
+part "Index ring" {
+  material "Enamel" (density: 0.0025 g/mm3)
+  color "#3c535d"
+  made by "enameling"
+
+  param outer_r: length = 1236 "Outer radius"
+  param inner_r: length = 1122 "Inner radius"
+
+  // Dark enamel ring on the frame, one mark for each bolt
+  sketch plan on xz(20) { ring = circle(r: outer_r) - circle(r: inner_r) - rect(3000, 400, center: [0, -1366]) - rect(300, 1240, center: [-1268, 0]) }
+  ring = extrude(plan, 7)
+  // Openings that the brass numerals stand in
+  openings = cut(import: "numerals.part")
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

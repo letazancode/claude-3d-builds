@@ -1,0 +1,31 @@
+partdown 2
+part "Round cam" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#f0e9db"
+  made by cnc_router then coat
+  param r: length = 125 in 100..150 "Radius"
+  param ex: length = 60 in -90..90 "Offset, up"
+  param ey: length = 0 in -90..90 "Offset, sideways"
+  param thick: length = 20 in 12..26 "Thickness"
+  param bore: length = 30 in 20..40 "Shaft size"
+  let e = max(sqrt(ex * ex + ey * ey), 0.001)
+  let ux = ex / e
+  let uy = ey / e
+
+  // A true circle, off center on the shaft: this offset makes the wave
+  sketch profile on xy { outline = circle(r: r, center: [ex, ey]) }
+  disc = extrude(profile, thick, both: true)
+  // Three holes in the heavy side, to balance the cam
+  sketch light_plan on xy {
+    big = circle(d: 58, center: [ex + 66 * ux, ey + 66 * uy])
+    left_hole = circle(d: 40, center: [ex + 20 * ux - 80 * uy, ey + 20 * uy + 80 * ux])
+    right_hole = circle(d: 40, center: [ex + 20 * ux + 80 * uy, ey + 20 * uy - 80 * ux])
+  }
+  lightening = cut(light_plan)
+  // Seat for the brass hub
+  sketch bore_plan on xy { seat = circle(d: 48.2) }
+  bore_cut = cut(bore_plan)
+  rim_edge = chamfer(edges(disc.start + disc.end, disc.sides), 1.5)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim = track(profile)
+}

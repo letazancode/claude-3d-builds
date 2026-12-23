@@ -1,0 +1,18 @@
+partdown 2
+part "Brass crest" {
+  material "360 brass"
+  color "#e0b557"
+  made by form then grind
+  param thick: length = 34 in 20..42 "Width"
+  param wall: length = 5 in 2..8 "Thickness"
+  param low: length = 404 in 200..440 "Lower end"
+
+  // Polished strip that follows the top of the slat
+  sketch side_plan on yz {
+    inner = polygon([[-86, 0], [86, 0], [146, 270], [70, 476], [-84, 452], [-140, 250]], corner: [8, 8, 170, 56, 100, 170])
+    window = rect(400, 400, center: [0, low + 200])
+    outline = (offset(inner, wall) - inner) & window
+  }
+  strip = extrude(side_plan, thick, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

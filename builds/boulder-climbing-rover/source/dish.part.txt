@@ -1,0 +1,29 @@
+partdown 2
+part "Antenna dish" {
+  material "6061-T6"
+  color "#f4f1ea"
+  made by spin then machine then coat
+  mass 4000 g
+  param d: length = 340 in 240..380 "Dish size"
+  let lean = 35 deg
+  let cx = -30
+  let cz = 230
+  // Foot and post
+  sketch foot_plan on xy { foot = circle(d: 120) }
+  foot = extrude(foot_plan, 14)
+  sketch post_plan on foot.top { post = circle(d: 52) }
+  post = extrude(post_plan, 190)
+  // Tilt bracket
+  neck = tube(along: [[0, 0, 190], [cx * 0.6, 0, cz - 8]], d: 40)
+  // Shallow dish that looks up and back
+  sketch bowl_plan on place(origin: [cx, 0, cz], z: [0, -1, 0], x: [cos(lean), 0, sin(lean)]) {
+    bowl = polygon([[0, -16], [60, -10], [115, 12], [d / 2, 50], [d / 2 - 1, 58], [112, 20], [58, -1], [0, -6]])
+  }
+  bowl = revolve(bowl_plan, axis: y)
+  // Small feed at the focus
+  sketch feed_plan on place(origin: [cx, 0, cz], z: [-sin(lean), 0, cos(lean)], x: [cos(lean), 0, sin(lean)]) { rod = circle(d: 14) }
+  feed = extrude(feed_plan, 117, from: -12)
+  sketch tip_plan on place(origin: [cx - 104 * sin(lean), 0, cz + 104 * cos(lean)], z: [-sin(lean), 0, cos(lean)], x: [cos(lean), 0, sin(lean)]) { tip = circle(d: 46) }
+  tip = extrude(tip_plan, 12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

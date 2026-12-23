@@ -1,0 +1,17 @@
+partdown 2
+part "Cam hub" {
+  material "360 brass"
+  color "#d3a94e"
+  made by turn
+  param bore: length = 30 in 20..40 "Shaft size"
+  param thick: length = 28 in 20..30 "Thickness"
+
+  // Flanged brass hub that clamps the cam to the shaft
+  sketch barrel_plan on xy { outline = circle(d: 48) - circle(d: bore) }
+  barrel = extrude(barrel_plan, thick, both: true)
+  sketch flange_plan on xy(10.1) { outline = circle(d: 62) - circle(d: bore) }
+  flange = extrude(flange_plan, 4)
+  sketch flange_plan_2 on xy(-14.1) { outline = circle(d: 62) - circle(d: bore) }
+  flange_2 = extrude(flange_plan_2, 4)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

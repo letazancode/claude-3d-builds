@@ -1,0 +1,45 @@
+partdown 2
+part "Neck and head" {
+  material "PLA"
+  color "#2f8f6b"
+  made by print(walls: 3, infill: 12, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  let spike = formula(y, z, lean, is: slab(polygon([[-6, -3], [6, -3], [5, 11]], corner: 1), 5, on: yz, round: 3, turn: [lean, 0, 0], at: [0, y, z]))
+  // Neck, skull, snout, brows, horns, cheek frills and fangs, all melted together.
+  figure = sculpt([
+    limb([[0, -63, 100], [0, -68, 118], [0, -77, 140], [0, -86, 160]], d: [[44, 46, 40], [36, 37, 34], [32, 33, 32], [34, 34, 32]]),
+    ball([0, -96, 172], d: [42, 46, 38]),
+    limb([[0, -106, 172], [0, -126, 169], [0, -142, 167]], d: [[34, 30, 26], [28, 26, 20], [21, 16, 15]], blend: 8),
+    limb([[5, -98, 188], [13, -112, 184], [12, -124, 178]], d: [8, 8, 4], pair: true, blend: 3),
+    limb([[10, -88, 186], [15, -72, 197], [18, -55, 202], [16, -40, 212]], d: [11, 9, 6.5, 3], pair: true, blend: 2),
+    limb([[17, -86, 172], [23, -72, 175], [25, -60, 180]], d: [[7, 14, 12], [4, 10, 8], [2.4, 4, 4]], pair: true, blend: 2),
+    limb([[16, -84, 162], [21, -72, 160], [22, -64, 160]], d: [[7, 12, 10], [4, 8, 6], [2.4, 4, 3]], pair: true, blend: 2),
+    ball([6, -145, 172], d: [6, 7, 5], pair: true, blend: 2),
+    cut(ball([6.5, -149, 173], d: [2.6, 5, 2.6], pair: true), blend: 0.6),
+    spike(-72, 178, 65 deg), spike(-62, 160, 72 deg), spike(-53, 142, 68 deg), spike(-46, 124, 62 deg)
+  ], blend: 6, detail: 0.7)
+  // A level base glues onto the shoulders.
+  base_cut = cut(below: xy(107.6))
+  // The mouth.
+  sketch mouth_plan on yz(40) { mouth = polygon([[-101, 163], [-101, 140], [-175, 140], [-175, 161]]) }
+  mouth = cut(mouth_plan, depth: 80)
+  // The jaw's hub and lever swing in this slot.
+  sketch hub_plan on yz(7.6) { slot = polygon([[-104, 166], [-104, 140], [-88, 140], [-72, 150], [-72, 168], [-90, 171]], corner: 2) }
+  hub_slot = cut(hub_plan, depth: 15.2)
+  // The rod to the jaw runs up this channel, and the shoulders' spigot fills its foot.
+  channel = cut(along: [[0, -56.5, 82], [0, -80.5, 157]], d: 13.4)
+  sketch socket_plan on xy(118.4) { socket = rect(18.4, 27.4, center: [0, -65], corner: 3) }
+  socket = cut(socket_plan, depth: 20)
+  sketch pin_plan on yz(40) { pin = circle(d: 3.2, center: [-92, 160]) }
+  jaw_pin_hole = cut(pin_plan)
+  // Seats for the eyes.
+  sketch eye_plan on yz(40) { eye = circle(d: 8.3, center: [-108, 176]) }
+  eye_seat_left = cut(eye_plan, depth: 25.4)
+  sketch eye_plan_2 on yz(-14.6) { eye = circle(d: 8.3, center: [-108, 176]) }
+  eye_seat_right = cut(eye_plan_2, depth: 25.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame jaw_hinge = place(origin: [0, -92, 160], z: [1, 0, 0], x: [0, 1, 0])
+  frame eye_l = place(origin: [16.8, -108, 176], z: [1, 0, 0], x: [0, 1, 0])
+  frame eye_r = place(origin: [-16.8, -108, 176], z: [-1, 0, 0], x: [0, -1, 0])
+  frame print_bed = place(origin: [0, -65, 107.6], z: [0, 0, -1], x: [1, 0, 0])
+}

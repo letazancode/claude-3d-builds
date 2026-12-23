@@ -1,0 +1,28 @@
+partdown 2
+part "Equipment deck" {
+  material "6061-T6"
+  color "#f4f1ea"
+  made by waterjet then machine then coat
+  mass 10000 g
+  param length: length = 1260 in 1100..1400 "Deck length"
+  param width: length = 900 in 700..940 "Deck width"
+  param thick: length = 14 in 8..20 "Deck thickness"
+  // Deck outline with cut corners
+  sketch plan on xy { outline = polygon([[-length / 2 + 110, -width / 2], [length / 2 - 110, -width / 2], [length / 2, -width / 2 + 150], [length / 2, width / 2 - 150], [length / 2 - 110, width / 2], [-length / 2 + 110, width / 2], [-length / 2, width / 2 - 150], [-length / 2, -width / 2 + 150]]) }
+  plate = extrude(plan, thick)
+  // Bevel round the top
+  bevel = chamfer(edges(plate.top, plate.sides), 5)
+  // Deck screws
+  screws = hole(plate.top, at: mirrored([[70, 405], [240, 425], [420, 425], [560, 250], [600, 90]], across: both), d: 11, depth: 3)
+  // Raised seat for the balance bar
+  sketch pad_plan on plate.top { pad = circle(d: 130) }
+  pad = extrude(pad_plan, 14)
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bar_seat = place(pad.top, at: [0, 0], x: [1, 0, 0])
+  frame array_front = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame array_rear = place(origin: [0, 0, thick], z: [0, 0, 1], x: [-1, 0, 0])
+  frame mast_seat = place(origin: [505, 170, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame dish_seat = place(origin: [-505, -170, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame radio_seat = place(origin: [-505, 220, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame box_seat = place(origin: [505, -170, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,49 @@
+partdown 2
+part "Insulated body" {
+  material "6061-T6"
+  color "#ece8df"
+  made by cut then weld then coat
+  // rough: stated mass covers batteries and electronics that are not drawn
+  mass 118000 g
+  com [0, 0, 635]
+  param length: length = 1100 in 900..1300 "Body length"
+  param width: length = 640 in 500..700 "Body width"
+  param height: length = 330 in 250..400 "Body height"
+  param belly: length = 500 in 420..600 "Belly above ground"
+  param pivot_z: length = 560 in 520..620 "Rocker pivot height"
+  let band = 150
+  // Lower tub, with the belly corners cut back for rocks
+  sketch side on xz(-width / 2) {
+    outline = polygon([[-length / 2 + 90, belly], [length / 2 - 90, belly], [length / 2, belly + 90], [length / 2, belly + height], [-length / 2, belly + height], [-length / 2, belly + 90]])
+  }
+  tub = extrude(side, width)
+  // Upright corners
+  corners = chamfer(edges(tub, vertical), 26)
+  // Service panel, one on each side
+  sketch hatch on xz(-width / 2) { panel = rect(300, 96, center: [330, belly + 250], corner: 14) + rect(300, 96, center: [-330, belly + 250], corner: 14) }
+  hatch_l = extrude(hatch, 6, down: true)
+  sketch hatch_right on xz(width / 2) { panel = rect(300, 96, center: [330, belly + 250], corner: 14) + rect(300, 96, center: [-330, belly + 250], corner: 14) }
+  hatch_r = extrude(hatch_right, 6)
+  // Panel screws
+  screws = hole(hatch_r.front, at: mirrored([[202, belly + 214], [458, belly + 214], [202, belly + 286], [458, belly + 286], [330, belly + 286], [330, belly + 214]], across: y), d: 9, depth: 3)
+  screws_l = hole(hatch_l.back, at: mirrored([[202, belly + 214], [458, belly + 214], [202, belly + 286], [458, belly + 286], [330, belly + 286], [330, belly + 214]], across: y), d: 9, depth: 3)
+  // Cooling fins on the back
+  sketch fins on yz(-length / 2) { bars = repeat(rect(9, 108, center: [0, belly + 243]), at: row(from: [-190, 0], to: [190, 0], count: 13)) }
+  radiator = extrude(fins, 34, down: true)
+  // Rocker shaft housings, left and right
+  sketch housing on xz(-width / 2) { round_boss = circle(d: 190, center: [0, pivot_z + 10]) }
+  housing_l = extrude(housing, 40, down: true)
+  sketch housing_r_plan on xz(width / 2) { round_boss = circle(d: 190, center: [0, pivot_z + 10]) }
+  housing_r = extrude(housing_r_plan, 40)
+  // Shaft that carries both rockers
+  sketch shaft_plan on xz(-470) { outline = circle(d: 70, center: [0, pivot_z]) }
+  shaft = extrude(shaft_plan, 940)
+  // Housing bolts
+  bolts_l = hole(housing_l.back, at: ring(center: [0, pivot_z + 10], d: 158, count: 10), d: 12, depth: 6)
+  bolts_r = hole(housing_r.front, at: ring(center: [0, pivot_z + 10], d: 158, count: 10), d: 12, depth: 6)
+  frame pivot_l = place(origin: [0, 475, pivot_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame pivot_r = place(origin: [0, -475, pivot_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame lookout = place(origin: [length / 2, 0, belly + 250], z: [1, 0, 0], x: [0, 0, 1])
+  frame roof = place(origin: [0, 0, belly + height], z: [0, 0, 1], x: [1, 0, 0])
+  frame blanket_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

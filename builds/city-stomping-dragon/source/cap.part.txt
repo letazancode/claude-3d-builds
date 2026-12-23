@@ -1,0 +1,12 @@
+partdown 2
+part "Cap" {
+  material "PLA"
+  color "#6f7680"
+  made by print(walls: 3, infill: 100)
+  or bought
+  // Pushed and glued onto a pin, it keeps the leg on.
+  sketch plan on xy { ring = circle(d: 11) - circle(d: 4.15) }
+  cap = extrude(plan, 3)
+  rim = chamfer(edges(cap.top), 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

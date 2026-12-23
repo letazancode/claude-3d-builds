@@ -1,0 +1,29 @@
+partdown 2
+part "Hinge post" {
+  material "1018 steel"
+  color "#46606a"
+  made by cast then machine then coat
+
+  param hinge_x: length = 1250 "Hinge line to door center"
+  param hinge_y: length = 160 "Hinge line in front of the door"
+  param pin_d: length = 130 in 110..130 "Hinge pin diameter"
+
+  // Top and bottom brackets bolted to the frame pad
+  sketch bracket_plan on xy(368) { bracket = circle(d: 250, center: [-hinge_x, -hinge_y]) + rect(250, hinge_y - 20, center: [-hinge_x, -20 - (hinge_y - 20) / 2]) }
+  bracket = extrude(bracket_plan, 190)
+  sketch low_plan on xy(-558) { bracket = circle(d: 250, center: [-hinge_x, -hinge_y]) + rect(250, hinge_y - 20, center: [-hinge_x, -20 - (hinge_y - 20) / 2]) }
+  low_bracket = extrude(low_plan, 190)
+  bracket_rims = chamfer(edges(bracket.end + bracket.start + low_bracket.end + low_bracket.start), 7)
+
+  // One long polished hinge pin
+  sketch pin_plan on xy(-584) { pin = circle(d: pin_d, center: [-hinge_x, -hinge_y]) }
+  pin = extrude(pin_plan, 1168)
+  color pin.sides "#d9dde0"
+
+  // Turned brass caps on both ends of the pin
+  sketch cap_half on xz(hinge_y) { cap = polygon([[-hinge_x, 556], [92 - hinge_x, 556], [92 - hinge_x, 580], [78 - hinge_x, 596], [40 - hinge_x, 604], [-hinge_x, 604]]) + polygon([[-hinge_x, -556], [92 - hinge_x, -556], [92 - hinge_x, -580], [78 - hinge_x, -596], [40 - hinge_x, -604], [-hinge_x, -604]]) }
+  caps = revolve(cap_half, axis: y, at: -hinge_x)
+  color caps "#c9a14a"
+
+  frame on_frame = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

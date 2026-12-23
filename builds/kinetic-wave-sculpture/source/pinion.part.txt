@@ -1,0 +1,17 @@
+partdown 2
+part "Motor pinion" {
+  material "1018 steel"
+  color "#c9cdd0"
+  made by machine
+  param teeth: count = 20 in 14..30 "Teeth"
+  param m: length = 2.5 in 1.5..4 "Tooth module"
+  param mate: count = 100 in 60..140 "Teeth of the big gear"
+
+  // Small gear, turned half a tooth to mesh
+  sketch wheel_plan on xy { outline = gear(teeth, module: m, backlash: 0.15, turn: 180 deg - 180 deg / teeth + 180 deg * (1 + mate / teeth)) }
+  wheel = extrude(wheel_plan, 20, both: true)
+  // Motor shaft
+  sketch stub_plan on wheel.top { outline = circle(d: 16) }
+  stub = extrude(stub_plan, 34)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

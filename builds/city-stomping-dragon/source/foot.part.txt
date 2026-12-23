@@ -1,0 +1,28 @@
+partdown 2
+part "Foot" {
+  material "TPU"
+  color "#f0e2c4"
+  made by print(walls: 4, infill: 25)
+  or made by print, material "PLA", warning "PLA soles can slip on a smooth floor"
+  param toe: count = -1 in -1..1 "Way the toes point"
+  let sole = formula(x, is: 15 - sqrt(4900 - x * x))
+  // The curved sole rolls, so the body stays level through each step.
+  sketch plan on xy(-8.8) {
+    outline = path([-20 * toe, sole(20)], arc([25 * toe, sole(25)], through: [0, -55]), line([27 * toe, -46.5]), line([9 * toe, -41]), line([-15 * toe, -41]), line([-20 * toe, -45]))
+  }
+  foot = extrude(plan, 25.8)
+  // Three rounded toes spread from a broad heel.
+  sketch toe_plan on xz(70) {
+    heel = rect(33, 25.6, center: [-4 * toe, 4.1], corner: 7)
+    inner = slot(from: [4 * toe, -4.2], to: [21 * toe, -4.2], width: 9.4, end_width: 5)
+    middle = slot(from: [4 * toe, 4.1], to: [24 * toe, 4.1], width: 9.4, end_width: 5)
+    outer = slot(from: [4 * toe, 12.4], to: [21 * toe, 12.4], width: 9.4, end_width: 5)
+    outline = heel + inner + middle + outer
+  }
+  toes = cut(toe_plan, outside: true)
+  // The leg's tenon glues into this socket.
+  sketch socket_plan on xy(6.7) { socket = rect(8.3, 14, center: [0, -44.2]) }
+  socket = cut(socket_plan, depth: 5.4)
+  frame ankle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -48, -8.8], z: [0, 0, -1], x: [1, 0, 0])
+}

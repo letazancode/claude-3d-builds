@@ -1,0 +1,27 @@
+partdown 2
+part "Bogie arm" {
+  material "Titanium" (density: 0.00443 g/mm3)
+  color "#a3a9b0"
+  made by bend then machine then weld
+  mass 9000 g
+  param tube_d: length = 52 in 40..52 "Tube size"
+  param pivot_x: length = -440 in -500..-380 "Pivot behind body centre"
+  param pivot_z: length = 400 in 360..460 "Pivot height"
+  param half_base: length = 420 in 380..450 "Pivot to each axle"
+  param axle_z: length = 215 in 180..240 "Axle height"
+  let y = 574
+  // Arched tube from the middle axle to the rear axle
+  arch = tube(along: [[pivot_x + half_base, y, axle_z], [pivot_x + half_base - 80, y, pivot_z], [pivot_x - half_base + 80, y, pivot_z], [pivot_x - half_base, y, axle_z]], d: tube_d, bend: 60)
+  // Pivot boss
+  sketch hub_plan on xz(-608) { disc = circle(d: 126, center: [pivot_x, pivot_z]) }
+  hub = extrude(hub_plan, 62)
+  // Motor mounts
+  sketch mount_plan on xz(-600) { discs = repeat(circle(d: 124), at: [[pivot_x + half_base, axle_z], [pivot_x - half_base, axle_z]]) }
+  mounts = extrude(mount_plan, 51)
+  bevels = chamfer(edges(hub.start, hub.sides) + edges(mounts.end, mounts.sides), 5)
+  hub_bolts = hole(hub.start, at: ring(center: [-pivot_x, pivot_z], d: 96, count: 8), d: 10, depth: 6)
+  frame pivot = place(origin: [pivot_x, 545, pivot_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame axle_mid = place(origin: [pivot_x + half_base, 600, axle_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame axle_rear = place(origin: [pivot_x - half_base, 600, axle_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame cap_seat = place(origin: [pivot_x, 608, pivot_z], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,57 @@
+partdown 2
+assembly "Bank vault door" {
+  use ring = part("frame.part")
+  use door = part("door.part")
+  use yoke = part("yoke.part")
+  use post = part("post.part")
+  use wheel = part("wheel.part")
+  use cam = part("cam_ring.part")
+  use idlers = part("idler.part", copies: 3)
+  use bolts = part("bolt.part", copies: 24)
+  use rollers = part("roller.part", copies: 8)
+  use caps = part("cap.part", copies: 3)
+  use bridge = part("bridge.part")
+  use rear_bush = part("bush.part")
+  use front_bush = part("bush.part", length: 128)
+  use inner_glass = part("glass.part")
+  use front_trim = part("ring_trim.part")
+  use inner_trim = part("ring_trim.part", outer: 1716, inner: 1624)
+  use sight_ring = part("sight_ring.part")
+  use index_ring = part("index_ring.part")
+  use numerals = part("numerals.part")
+  use dial = part("dial.part")
+  use top_bearing = part("bearing.part")
+  use low_bearing = part("bearing.part")
+
+  joint stand = fixed(world, ring.base, same_way: true)
+  joint post_mount = fixed(ring.center, post.on_frame, same_way: true)
+  joint swing = revolute(ring.hinge_line, door.hinge_line, same_way: true, limit: 0..115 deg, at: 0 deg)
+  joint yoke_mount = fixed(door.shaft, yoke.on_door, same_way: true)
+
+  // The hand wheel drives everything. Gears: sun 18, idlers 63, ring 144.
+  joint spin_wheel = revolute(door.shaft, wheel.axis, same_way: true, limit: 0..360 deg, at: 0 deg)
+  joint idler_turn = revolute(door.idler_pins, idlers.bore, same_way: true, follows: spin_wheel, ratio: -18 / 63)
+  joint cam_turn = revolute(door.shaft, cam.axis, same_way: true, follows: spin_wheel, ratio: -18 / 144)
+  // The spiral slots pull every bolt in by 140 mm for one turn of the wheel.
+  joint slide = prismatic(door.bolt_seats, bolts.seat, same_way: true, follows: spin_wheel, per_turn: -140)
+
+  joint roller_turn = revolute(door.roller_pins, rollers.bore, same_way: true, follows: spin_wheel, ratio: 814.5 / 32 * 18 / 144)
+
+  joint bridge_mount = fixed(door.shaft, bridge.seat, same_way: true)
+  joint cap_mount = fixed(door.idler_ends, caps.seat, same_way: true)
+  joint rear_bush_mount = fixed(door.bush_rear, rear_bush.seat, same_way: true)
+  joint front_bush_mount = fixed(door.bush_front, front_bush.seat, same_way: true)
+  joint inner_glass_mount = fixed(door.inner_glass_seat, inner_glass.seat, same_way: true)
+  joint front_trim_mount = fixed(door.front_trim_seat, front_trim.seat, same_way: true)
+  joint inner_trim_mount = fixed(door.inner_trim_seat, inner_trim.seat, same_way: true)
+  joint dial_mount = fixed(door.dial_seat, dial.seat, same_way: true)
+  joint sight_mount = fixed(ring.center, sight_ring.seat, same_way: true)
+  joint index_mount = fixed(ring.center, index_ring.seat, same_way: true)
+  joint numeral_mount = fixed(ring.center, numerals.seat, same_way: true)
+  joint top_bearing_mount = fixed(ring.bearing_top, top_bearing.foot, same_way: true)
+  joint low_bearing_mount = fixed(ring.bearing_low, low_bearing.foot, same_way: true)
+
+  pose locked = [spin_wheel: 0 deg, swing: 0 deg]
+  pose bolts_back = [spin_wheel: 360 deg, swing: 0 deg]
+  pose wide_open = [spin_wheel: 360 deg, swing: 105 deg]
+}

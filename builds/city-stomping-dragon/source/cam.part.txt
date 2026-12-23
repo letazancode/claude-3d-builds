@@ -1,0 +1,18 @@
+partdown 2
+part "Cam" {
+  material "PLA"
+  color "#d9482b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param d: length = 26 "Disc"
+  param off_x: length = 6 "Offset toward the tail"
+  param off_y: length = 0 "Offset upward"
+  // The off-center disc turns rotation into a push and a pull.
+  sketch disc_plan on xy(-2.7) { disc = circle(d: d, center: [off_x, off_y]) - ngon(6, across: 7.2) }
+  disc = extrude(disc_plan, 5.4)
+  // Sleeves on both sides keep it in the middle of the body.
+  sketch sleeve_plan on xy(-18.6) { ring = circle(d: 11.5) - ngon(6, across: 7.2) }
+  sleeve = extrude(sleeve_plan, 24.4)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame centre = place(origin: [off_x, off_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

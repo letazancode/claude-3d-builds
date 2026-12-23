@@ -1,0 +1,11 @@
+partdown 2
+part "Radio antenna" {
+  material "PTFE" (density: 0.0022 g/mm3)
+  color "#ece8df"
+  bought
+  mass 1000 g
+  sketch plan on xz { half = polygon([[0, 0], [46, 0], [46, 12], [32, 12], [32, 190], [24, 204], [0, 204]]) }
+  can = revolve(plan, axis: y)
+  bolts = hole(can.bottom, at: ring(center: [0, 0], d: 78, count: 6), d: 6, depth: 11)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

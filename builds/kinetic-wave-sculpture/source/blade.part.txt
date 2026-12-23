@@ -1,0 +1,16 @@
+partdown 2
+part "Wave slat" {
+  material "Walnut" (density: 0.00064 g/mm3)
+  color "#8d5e3b"
+  made by cnc_router then grind
+  param thick: length = 32 in 20..40 "Thickness"
+
+  // Sail-like outline: calm at the foot, full at the shoulder
+  sketch side_plan on yz {
+    outline = polygon([[-86, 0], [86, 0], [146, 270], [70, 476], [-84, 452], [-140, 250]], corner: [8, 8, 170, 56, 100, 170])
+  }
+  slat = extrude(side_plan, thick, both: true)
+  // Softened edges
+  soft = fillet(edges(slat.start + slat.end, slat.sides), 3)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

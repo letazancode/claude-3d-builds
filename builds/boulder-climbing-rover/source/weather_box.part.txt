@@ -1,0 +1,14 @@
+partdown 2
+part "Weather sensor box" {
+  material "6061-T6"
+  color "#b7bcc2"
+  bought
+  mass 2000 g
+  sketch plan on xy { outline = rect(150, 210, corner: 14) }
+  case = extrude(plan, 70)
+  bevel = chamfer(edges(case.top, case.sides), 7)
+  // Air slots
+  sketch slots_plan on case.top { slots = repeat(slot(from: [-46, 0], to: [46, 0], width: 9), at: row(from: [0, -66], to: [0, 66], count: 7)) }
+  slots = cut(slots_plan, depth: 9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Spacer" {
+  material "PLA"
+  color "#6f7680"
+  made by print(walls: 4, infill: 40)
+  or made by cut, material "ABS"
+  // Holds the rear gear in its lane.
+  sketch plan on xy(-18.6) { ring = circle(d: 11.5) - ngon(6, across: 7.2) }
+  sleeve = extrude(plan, 24.4)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

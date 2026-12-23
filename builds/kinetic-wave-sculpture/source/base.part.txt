@@ -1,0 +1,21 @@
+partdown 2
+part "Plinth" {
+  material "MDF" (density: 0.00075 g/mm3)
+  color "#2c4446"
+  made by cnc_router then coat
+  param length: length = 2900 in 2700..3200 "Length"
+  param depth: length = 380 in 340..500 "Depth"
+  param thick: length = 50 in 30..80 "Thickness"
+  param toe: length = 20 in 10..40 "Shadow gap"
+  param off: length = 90 in 0..150 "Shift toward the motor"
+
+  // Recessed foot, so that the plinth seems to float
+  sketch foot_plan on xy { outline = rect(length - 120, depth - 100, center: [off, 0]) }
+  foot = extrude(foot_plan, toe)
+  // Lacquered slab
+  sketch slab_plan on xy(toe) { outline = rect(length, depth, center: [off, 0], corner: 14) }
+  slab = extrude(slab_plan, thick)
+  // Fine bevel around the top edge
+  bevel = chamfer(edges(slab.top, slab.sides), 4)
+  frame top_mid = place(origin: [0, 0, toe + thick], z: [0, 0, 1], x: [1, 0, 0])
+}

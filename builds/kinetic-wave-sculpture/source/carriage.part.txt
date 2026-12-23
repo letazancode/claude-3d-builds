@@ -1,0 +1,30 @@
+partdown 2
+part "Follower" {
+  material "360 brass"
+  color "#d3a94e"
+  made by machine then braze
+  param roller: length = 18 in 12..26 "Roller radius"
+  param rod: length = 12 in 8..16 "Rod size"
+  param rise: length = 310 in 250..420 "Rod height"
+  param rail_y: length = 75 in 60..100 "Rod spacing, half"
+
+  // Roller that rides on the cam
+  sketch wheel_plan on yz { outline = circle(r: roller) }
+  wheel = extrude(wheel_plan, 20, both: true)
+  // Fork that holds the roller
+  sketch fork_plan on yz { outline = polygon([[-9, -8], [9, -8], [16, 34], [-16, 34]], corner: 5) }
+  fork_a = extrude(fork_plan, 5, from: 10.5)
+  fork_b = extrude(fork_plan, 5, from: -15.5)
+  // Axle pin
+  sketch pin_plan on yz { outline = circle(d: 9) }
+  pin = extrude(pin_plan, 35, both: true)
+  // Cross bar between the two rods
+  sketch bar_plan on xy(28) { outline = slot(from: [0, -rail_y], to: [0, rail_y], width: 31) }
+  bar = extrude(bar_plan, 14)
+  // Two guide rods
+  sketch rods_plan on xy(35) { rods = circle(d: rod, center: [0, -rail_y]) + circle(d: rod, center: [0, rail_y]) }
+  rods = extrude(rods_plan, rise - 35)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, rise], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Shaft gear" {
+  material "360 brass"
+  color "#d3a94e"
+  made by machine
+  param teeth: count = 100 in 60..140 "Teeth"
+  param m: length = 2.5 in 1.5..4 "Tooth module"
+  param thick: length = 16 in 10..24 "Thickness"
+  param bore: length = 30 in 20..40 "Shaft size"
+
+  // Toothed wheel with five round windows
+  sketch wheel_plan on xy { outline = gear(teeth, module: m) - circle(d: bore) - spin(circle(d: 66, center: [74, 0]), count: 5) }
+  wheel = extrude(wheel_plan, thick, both: true)
+  // Raised hub
+  sketch hub_plan on wheel.top { outline = circle(d: 58) - circle(d: bore) }
+  hub = extrude(hub_plan, 8)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

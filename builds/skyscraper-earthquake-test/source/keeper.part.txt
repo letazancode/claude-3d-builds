@@ -1,0 +1,11 @@
+partdown 2
+// Steel plate on a deck, for the breakaway magnets of the module above.
+part "Keeper plate" {
+  material "1018 steel"
+  color "#a9b2ba"
+  made by laser
+  param thick: length = 6 in 2..8 "Plate thickness"
+  sketch plan on xy { ring = rect(150, 190, corner: 8) - rect(30, 90, corner: 8) }
+  plate = extrude(plan, thick)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Pivot cap" {
+  material "7075-T6"
+  color "#e8622a"
+  made by turn then coat
+  mass 200 g
+  param d: length = 72 in 50..90 "Cap size"
+  sketch plan on xy { disc = circle(d: d) }
+  disc = extrude(plan, 9)
+  bevel = chamfer(edges(disc.top, disc.sides), 3)
+  // Key slots for the cap tool
+  slots = hole(disc.top, at: ring(center: [0, 0], d: d * 0.6, count: 3), d: 9, depth: 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

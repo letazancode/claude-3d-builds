@@ -1,0 +1,44 @@
+partdown 2
+// Welded steel base frame of the shake table, with two linear rails on top.
+part "Base frame" {
+  material "1018 steel"
+  color "#7d8c9b"
+  made by saw then weld then coat
+  param length: length = 1200 in 1000..1500 "Frame length"
+  param track: length = 340 in 280..400 "Distance between the rails"
+  param tube: length = 60 in 40..80 "Frame tube"
+  param top_z: length = 300 in 280..360 "Rail bed height"
+  let hl = length / 2
+  let hy = track / 2
+  // Round levelling feet
+  sketch feet_plan on xy { feet = repeat(circle(d: 74), at: grid(center: [0, 0], count: [2, 2], step: [length - tube, track])) }
+  feet = extrude(feet_plan, 12)
+  sketch stem_plan on xy(10) { stems = repeat(circle(d: 24), at: grid(center: [0, 0], count: [2, 2], step: [length - tube, track])) }
+  stems = extrude(stem_plan, 26)
+  // Lower ring of box tube
+  sketch low_plan on xy(34) { ring = rect(length, track + tube) - rect(length - 2 * tube, track - tube) }
+  low = extrude(low_plan, tube)
+  // Upright posts
+  sketch post_plan on xy(60) { posts = repeat(rect(tube, tube, corner: 4), at: grid(center: [0, 0], count: [2, 2], step: [length - tube, track])) }
+  posts = extrude(post_plan, top_z - 80)
+  // Upper ring that carries the rails
+  sketch high_plan on xy(top_z - tube) { ring = rect(length, track + tube) - rect(length - 2 * tube, track - tube) }
+  high = extrude(high_plan, tube)
+  // Two ground linear rails
+  sketch rail_plan on xy(top_z - 0.5) { rails = repeat(rect(length - 60, 20), at: [[0, -hy], [0, hy]]) }
+  rails = extrude(rail_plan, 18.5)
+  // Motor bed across the lower ring
+  sketch bed_plan on xy(74) { bed = rect(200, track, center: [-130, 0]) }
+  bed = extrude(bed_plan, 20)
+  // Gussets at the posts, front and back
+  sketch gusset_plan on xz(hy + tube / 2 - 10) {
+    gusset = polygon([[-hl + tube - 2, 92], [-hl + tube + 60, 92], [-hl + tube - 2, 154]])
+    gusset_b = polygon([[hl - tube + 2, 92], [hl - tube - 60, 92], [hl - tube + 2, 154]])
+  }
+  gussets = extrude(gusset_plan, 8)
+  color rails "#dfe3e7"
+  frame ground = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail = place(origin: [0, 0, top_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame bed_top = place(origin: [-130, 0, 94], z: [0, 0, 1], x: [1, 0, 0])
+  frame panel = place(origin: [hl - 130, -hy - tube / 2, top_z - 150], z: [0, -1, 0], x: [1, 0, 0])
+}

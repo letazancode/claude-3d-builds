@@ -1,0 +1,46 @@
+partdown 2
+part "Brass numerals" {
+  material "360 brass"
+  color "#d8b25a"
+  made by machine
+
+  param inner_r: length = 1122 "Inner radius of the index ring"
+
+  param outer_r: length = 1236 "Outer radius"
+
+  // Thin brass plate behind the enamel
+  sketch plate_plan on xz(20) { plate = circle(r: outer_r) - circle(r: inner_r) - rect(3000, 400, center: [0, -1366]) - rect(300, 1240, center: [-1268, 0]) }
+  plate = extrude(plate_plan, 2)
+
+  // One mark for each bolt and a small one between
+  sketch mark_plan on xz(21) {
+    marks = spin(turn(rect(20, 7, center: [inner_r + 18, 0]), 7.5 deg), count: 24) - rect(300, 1240, center: [-1268, 0])
+    small_marks = spin(rect(10, 4, center: [inner_r + 13, 0]), count: 24) - rect(300, 1240, center: [-1268, 0])
+  }
+  marks = extrude(mark_plan, 9)
+  // Bolt numbers, clockwise from the top
+  sketch number_plan on xz(21) {
+    n1 = turn(text("1", height: 40, font: bold, at: [0, inner_r + 40], align: center), -7.5 deg)
+    n2 = turn(text("2", height: 40, font: bold, at: [0, inner_r + 40], align: center), -22.5 deg)
+    n3 = turn(text("3", height: 40, font: bold, at: [0, inner_r + 40], align: center), -37.5 deg)
+    n4 = turn(text("4", height: 40, font: bold, at: [0, inner_r + 40], align: center), -52.5 deg)
+    n5 = turn(text("5", height: 40, font: bold, at: [0, inner_r + 40], align: center), -67.5 deg)
+    n6 = turn(text("6", height: 40, font: bold, at: [0, inner_r + 40], align: center), -82.5 deg)
+    n7 = turn(text("7", height: 40, font: bold, at: [0, inner_r + 40], align: center), -97.5 deg)
+    n8 = turn(text("8", height: 40, font: bold, at: [0, inner_r + 40], align: center), -112.5 deg)
+    n9 = turn(text("9", height: 40, font: bold, at: [0, inner_r + 40], align: center), -127.5 deg)
+    n10 = turn(text("10", height: 40, font: bold, at: [0, inner_r + 40], align: center), -142.5 deg)
+    n11 = turn(text("11", height: 40, font: bold, at: [0, inner_r + 40], align: center), -157.5 deg)
+    n14 = turn(text("14", height: 40, font: bold, at: [0, inner_r + 40], align: center), -202.5 deg)
+    n15 = turn(text("15", height: 40, font: bold, at: [0, inner_r + 40], align: center), -217.5 deg)
+    n16 = turn(text("16", height: 40, font: bold, at: [0, inner_r + 40], align: center), -232.5 deg)
+    n17 = turn(text("17", height: 40, font: bold, at: [0, inner_r + 40], align: center), -247.5 deg)
+    n20 = turn(text("20", height: 40, font: bold, at: [0, inner_r + 40], align: center), -292.5 deg)
+    n21 = turn(text("21", height: 40, font: bold, at: [0, inner_r + 40], align: center), -307.5 deg)
+    n22 = turn(text("22", height: 40, font: bold, at: [0, inner_r + 40], align: center), -322.5 deg)
+    n23 = turn(text("23", height: 40, font: bold, at: [0, inner_r + 40], align: center), -337.5 deg)
+    n24 = turn(text("24", height: 40, font: bold, at: [0, inner_r + 40], align: center), -352.5 deg)
+  }
+  numbers = extrude(number_plan, 9)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,34 @@
+partdown 2
+part "End frame" {
+  material "6061-T6"
+  color "#efe8da"
+  made by waterjet then coat
+  param shaft_z: length = 220 in 200..300 "Shaft above the plinth"
+  param beam_z: length = 510 in 480..620 "Guide beams above the plinth"
+  param thick: length = 24 in 16..40 "Thickness"
+  param rail_y: length = 75 in 60..100 "Guide spacing, half"
+
+  // Tapered plate with a rounded head
+  sketch plate_plan on yz {
+    body = polygon([[-160, 0], [160, 0], [112, beam_z + 72], [-112, beam_z + 72]], corner: [6, 6, 26, 26])
+    window = polygon([[-78, beam_z - 125], [78, beam_z - 125], [66, beam_z - 24], [-66, beam_z - 24]], corner: 18)
+    outline = body - window
+  }
+  plate = extrude(plate_plan, thick, both: true)
+  // Bore for the flange bearing
+  sketch bore_plan on yz { seat = circle(d: 52, center: [0, shaft_z]) }
+  bore_cut = cut(bore_plan)
+  // Fine bevel on both faces
+  bevel = chamfer(edges(plate.start + plate.end, plate.sides), 2)
+  // Foot flange on the inside and outside, with four bolts
+  sketch flange_plan on xy { outline = rect(84, 316, corner: 6) }
+  flange = extrude(flange_plan, 12)
+  sketch bolt_plan on flange.top { heads = repeat(ngon(6, across: 17), at: grid(center: [0, 0], count: [2, 2], step: [60, 230])) }
+  bolts = extrude(bolt_plan, 9)
+  // Screws that hold the ends of the guide beams
+  sketch beam_screw_plan on yz(thick / 2 - 1) { heads = repeat(circle(d: 16), at: grid(center: [0, beam_z + 27], count: [2, 2], step: [2 * rail_y, 28])) }
+  beam_screws = extrude(beam_screw_plan, 6)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_in = place(origin: [-thick / 2, 0, shaft_z], z: [-1, 0, 0], x: [0, 0, 1])
+  frame bearing_out = place(origin: [thick / 2, 0, shaft_z], z: [1, 0, 0], x: [0, 0, 1])
+}

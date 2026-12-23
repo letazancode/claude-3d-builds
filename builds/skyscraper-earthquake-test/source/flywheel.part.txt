@@ -1,0 +1,29 @@
+partdown 2
+// Flywheel with an off-centre disc on its front. The disc makes the short stroke of the table.
+part "Eccentric flywheel" {
+  material "1018 steel"
+  color "#e8702a"
+  made by turn then machine then coat
+  param rim_d: length = 224 in 180..240 "Flywheel diameter"
+  param throw: length = 15.4 in 2..20 "Off-centre distance"
+  param sheave_d: length = 76 in 60..100 "Off-centre disc diameter"
+  // Rim, hub and five spokes
+  sketch wheel_plan on xz(2) {
+    rim = circle(d: rim_d) - circle(d: rim_d - 40)
+    spokes = spin(rect(rim_d / 2 - 12, 20, center: [rim_d / 4, 0]), count: 5)
+    hub = circle(d: 64)
+  }
+  wheel = extrude(wheel_plan, 22)
+  // Off-centre disc
+  sketch sheave_plan on xz(22) { sheave = circle(d: sheave_d, center: [throw, 0]) }
+  sheave = extrude(sheave_plan, 26)
+  // Keeper plate and centre nut
+  sketch keeper_plan on xz(48) { keeper = circle(d: sheave_d + 10, center: [throw, 0]) }
+  keeper = extrude(keeper_plan, 4)
+  sketch nut_plan on xz(52) { nut = ngon(6, across: 30) }
+  nut = extrude(nut_plan, 12)
+  color sheave + keeper "#dfe3e7"
+  color nut "#8b949d"
+  frame bore = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame sheave_axis = place(origin: [throw, -36, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

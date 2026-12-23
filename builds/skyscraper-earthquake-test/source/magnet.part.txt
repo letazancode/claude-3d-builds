@@ -1,0 +1,13 @@
+partdown 2
+// Breakaway magnet: a disc that holds a top module to the steel plate below. It lets go when the pull is too great.
+part "Breakaway magnet" {
+  material "Neodymium magnet" (density: 0.0075 g/mm3)
+  color "#c9ced3"
+  bought
+  param d: length = 36 in 10..36 "Magnet diameter"
+  param h: length = 8 in 2..12 "Magnet thickness"
+  sketch plan on xy { disc = circle(d: d) }
+  disc = extrude(plan, h)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
+}
